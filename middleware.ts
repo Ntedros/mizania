@@ -12,4 +12,4 @@ export async function middleware(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|demo-receipts|robots.txt).*)"] };
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|demo-receipts|icons|sw.js|offline.html|manifest.webmanifest|robots.txt).*)"] };

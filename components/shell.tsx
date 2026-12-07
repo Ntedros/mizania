@@ -13,7 +13,7 @@ export function Shell({ base = "", demo = false, children }: { base?: string; de
     ...(demo ? [] : [{ href: "/settings", label: "Settings", icon: Settings }]),
   ];
   return (
-    <div className="min-h-dvh pb-20 sm:pb-0">
+    <div className="min-h-dvh pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-0">
       {demo && (
         <div className="bg-brand-900 px-4 py-2 text-center text-[13px] text-brand-50">
           Demo with sample receipts. Nothing you do here is saved.{" "}
@@ -47,7 +47,7 @@ export function Shell({ base = "", demo = false, children }: { base?: string; de
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">{children}</main>
       {/* Phone tab bar: the scan button sits in the middle where a thumb lands. */}
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white sm:hidden">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
         <div className="mx-auto grid max-w-md" style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}>
           {nav.map((n) => (
             <NavLink key={n.href} href={n.href} exact={n.exact} className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 aria-[current=page]:text-brand-700">

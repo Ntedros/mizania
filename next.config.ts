@@ -17,6 +17,8 @@ const config: NextConfig = {
   serverExternalPackages: ["exceljs"],
   async headers() {
     return [
+      // The browser should always check for a new service worker.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
       {
         source: "/:path*",
         headers: [

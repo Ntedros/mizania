@@ -6,6 +6,7 @@ import { monthLabel, shiftMonth } from "@/lib/period";
 import type { MonthSummary } from "@/lib/receipt/store";
 import type { Receipt } from "@/lib/receipt/types";
 import { ReceiptTable } from "./receipt/receipt-table";
+import { InstallHint } from "./pwa";
 
 /** Home screen for both the real app and the demo. */
 export function Overview({ base, month, thisMonth, summary, toReview, recent }: { base: string; month: string; thisMonth: string; summary: MonthSummary; toReview: Receipt[]; recent: Receipt[] }) {
@@ -23,6 +24,7 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
         }
       />
 
+      <InstallHint />
       {toReview.length > 0 && (
         <section className="mb-8" aria-labelledby="review-h">
           <h2 id="review-h" className="mb-3 font-semibold">
