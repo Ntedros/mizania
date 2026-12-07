@@ -59,18 +59,18 @@ export function InstallHint() {
 
   if (hidden) return null;
   return (
-    <div className="mb-6 flex items-start gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-950">
+    <div className="mb-8 flex items-start gap-3 rounded-2xl border border-line bg-white p-4 text-sm text-ink shadow-card">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icons/icon-192.png" alt="" className="h-10 w-10 shrink-0 rounded-xl" />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">Put Mizania on your home screen</p>
         {ios ? (
-          <p className="mt-0.5 text-brand-900/80">
+          <p className="mt-0.5 text-muted">
             In Safari, tap <Share className="inline h-4 w-4 align-[-3px]" aria-label="Share" /> then <strong>Add to Home Screen</strong>. It opens full screen, like an app.
           </p>
         ) : (
           <>
-            <p className="mt-0.5 text-brand-900/80">It opens full screen, like an app, with Scan one tap away.</p>
+            <p className="mt-0.5 text-muted">It opens full screen, like an app, with Scan one tap away.</p>
             <button
               type="button"
               onClick={async () => {
@@ -80,14 +80,14 @@ export function InstallHint() {
                 if (outcome === "accepted") setHidden(true);
                 setPrompt(null);
               }}
-              className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-1.5 font-semibold text-white hover:bg-brand-800"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 font-semibold text-white hover:bg-ink-700"
             >
               <Download className="h-4 w-4" aria-hidden /> Install
             </button>
           </>
         )}
       </div>
-      <button type="button" onClick={close} aria-label="Close" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-brand-900/60 hover:bg-brand-100 hover:text-brand-950">
+      <button type="button" onClick={close} aria-label="Close" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-ink">
         <X className="h-4 w-4" aria-hidden />
       </button>
     </div>

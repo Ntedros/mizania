@@ -6,11 +6,11 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
 type Size = "sm" | "md" | "lg" | "xl";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800 shadow-sm",
+  primary: "bg-ink text-white hover:bg-ink-700 shadow-sm",
   secondary: "bg-white text-ink border border-line hover:bg-slate-50 shadow-sm",
   ghost: "text-slate-700 hover:bg-slate-100 hover:text-ink",
   danger: "bg-rose-700 text-white hover:bg-rose-800 shadow-sm",
-  accent: "bg-saffron-400 text-brand-950 hover:bg-saffron-300 shadow-sm",
+  accent: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
 };
 const sizes: Record<Size, string> = {
   sm: "h-8 px-3 text-[13px] gap-1.5",
@@ -21,7 +21,7 @@ const sizes: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex items-center justify-center rounded-xl font-semibold transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60",
+    "inline-flex items-center justify-center rounded-full font-semibold transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
     sizes[size],
     className,
@@ -52,7 +52,7 @@ export function Field({ label, hint, error, htmlFor, children, className }: { la
   );
 }
 
-const input = "w-full rounded-xl border border-line bg-white px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:bg-slate-50";
+const input = "w-full rounded-xl border border-line bg-white px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-ink focus:ring-4 focus:ring-slate-200 disabled:bg-slate-50";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(input, "h-10", className)} {...props} />;
@@ -67,7 +67,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
 export type Tone = "gray" | "brand" | "green" | "amber" | "red";
 const tones: Record<Tone, string> = {
   gray: "bg-slate-100 text-slate-700",
-  brand: "bg-brand-50 text-brand-800",
+  brand: "bg-slate-100 text-ink",
   green: "bg-emerald-50 text-emerald-800",
   amber: "bg-amber-50 text-amber-900",
   red: "bg-rose-50 text-rose-800",
@@ -80,7 +80,7 @@ export function PageHeader({ title, sub, actions }: { title: ReactNode; sub?: Re
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">{title}</h1>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-ink sm:text-[28px]">{title}</h1>
         {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -91,8 +91,8 @@ export function PageHeader({ title, sub, actions }: { title: ReactNode; sub?: Re
 export function Stat({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
   return (
     <Card className="p-4">
-      <p className="text-xs font-medium text-muted">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular tracking-tight text-ink">{value}</p>
+      <p className="text-[13px] font-medium text-muted">{label}</p>
+      <p className="figure mt-1.5 text-2xl font-semibold text-ink">{value}</p>
       {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}
     </Card>
   );

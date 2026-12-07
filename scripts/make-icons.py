@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "icons"
-INDIGO, SAFFRON, WHITE = (47, 37, 151), (245, 184, 46), (255, 255, 255)
+INDIGO, SAFFRON, WHITE = (14, 17, 22), (38, 155, 114), (255, 255, 255)
 
 def draw(size, maskable=False, rounded=True):
     s = 4  # draw big, then shrink, for smooth edges

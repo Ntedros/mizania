@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TriangleAlert, TrendingUp } from "lucide-react";
-import { Card, PageHeader, Stat } from "@/components/ui";
+import { Card, PageHeader } from "@/components/ui";
 import { cn, day, money } from "@/lib/utils";
 import { monthLabel } from "@/lib/period";
 import type { Analysis } from "@/lib/receipt/analysis";
@@ -17,32 +17,32 @@ export function Reports({ a, base }: { a: Analysis; base: string }) {
   return (
     <>
       <PageHeader title="Reports" sub={`Saved receipts, ${span}.`} />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat
-          label="Spent in 12 months"
-          value={money(a.spent)}
-          sub={`${a.months.reduce((s, m) => s + m.count, 0)} receipts`}
-        />
-        <Stat
-          label="GST ready to claim"
-          value={money(a.gst - a.gstAtRisk)}
-          sub="Input tax credits"
-        />
-        <Stat
-          label="GST at risk"
-          value={money(a.gstAtRisk)}
-          sub={
-            a.atRisk.length
-              ? `${a.atRisk.length} receipt${a.atRisk.length === 1 ? "" : "s"} to fix`
-              : "Nothing missing"
-          }
-        />
-        <Stat
-          label="Paid extra from price rises"
-          value={money(a.prices.extraTotal)}
-          sub="Same items, higher prices"
-        />
-      </div>
+      <section aria-label="Twelve months at a glance" className="relative overflow-hidden rounded-3xl bg-ink p-5 text-white shadow-pop sm:p-7">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+        <p className="relative text-sm font-medium text-slate-300">Spent in 12 months</p>
+        <p className="figure relative mt-2 text-[40px] font-semibold leading-none sm:text-5xl">{money(a.spent)}</p>
+        <p className="relative mt-2 text-sm text-slate-400">{a.months.reduce((s, m) => s + m.count, 0)} saved receipts</p>
+        <dl className="relative mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-3">
+          <div className="bg-ink-800 p-4">
+            <dt className="text-xs text-slate-400">GST ready to claim</dt>
+            <dd className="figure mt-1 text-xl font-semibold text-brand-300">{money(a.gst - a.gstAtRisk)}</dd>
+          </div>
+          <div className="bg-ink-800 p-4">
+            <dt className="text-xs text-slate-400">GST at risk</dt>
+            <dd className={`figure mt-1 text-xl font-semibold ${a.gstAtRisk > 0 ? "text-amber-300" : ""}`}>
+              {money(a.gstAtRisk)}
+              <span className="ml-2 text-xs font-normal text-slate-400">{a.atRisk.length ? `${a.atRisk.length} receipt${a.atRisk.length === 1 ? "" : "s"} to fix` : "nothing missing"}</span>
+            </dd>
+          </div>
+          <div className="bg-ink-800 p-4">
+            <dt className="text-xs text-slate-400">Paid extra from price rises</dt>
+            <dd className="figure mt-1 text-xl font-semibold">
+              {money(a.prices.extraTotal)}
+              <span className="ml-2 text-xs font-normal text-slate-400">same items</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
 
       <Card className="mt-6 p-5">
         <h2 className="font-semibold">Spending by month</h2>
@@ -299,7 +299,7 @@ export function Reports({ a, base }: { a: Analysis; base: string }) {
               </div>
               <div className="mt-1 h-2 rounded-full bg-slate-100">
                 <div
-                  className="h-2 rounded-full bg-brand-700"
+                  className="h-2 rounded-full bg-ink"
                   style={{
                     width: `${Math.max(2, (v.total / (a.topVendors[0]?.total || 1)) * 100)}%`,
                   }}
@@ -333,7 +333,7 @@ function MonthBars({ months }: { months: Analysis["months"] }) {
               aria-label={`${monthLabel(m.month)}: ${money(m.spent)} across ${m.count} receipts`}
             >
               <div
-                className="w-full max-w-9 rounded-t-[4px] bg-brand-700 transition-colors group-hover:bg-brand-900 group-focus:bg-brand-900"
+                className="w-full max-w-9 rounded-t-[4px] bg-ink transition-colors group-hover:bg-brand-600 group-focus:bg-brand-600"
                 style={{
                   height: `${(m.spent / max) * 100}%`,
                   minHeight: m.spent > 0 ? 2 : 0,
@@ -398,7 +398,7 @@ function Sparkline({ values }: { values: number[] }) {
       <path
         d={d}
         fill="none"
-        stroke="#4535ca"
+        stroke="#0e1116"
         strokeWidth="2"
         strokeLinejoin="round"
         strokeLinecap="round"
@@ -407,7 +407,7 @@ function Sparkline({ values }: { values: number[] }) {
         cx={x(values.length - 1)}
         cy={y(values[values.length - 1])}
         r="3"
-        fill="#4535ca"
+        fill="#0e1116"
         stroke="#fff"
         strokeWidth="2"
       />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Camera, ChevronLeft, ChevronRight } from "lucide-react";
-import { ButtonLink, Card, PageHeader, Stat } from "@/components/ui";
+import { Card } from "@/components/ui";
 import { money, round2 } from "@/lib/utils";
 import { monthLabel, shiftMonth } from "@/lib/period";
 import type { MonthSummary } from "@/lib/receipt/store";
@@ -14,58 +14,75 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
   const max = Math.max(1, ...summary.byCategory.map((c) => c.total));
   return (
     <>
-      <PageHeader
-        title="Your receipts"
-        sub="Snap it, check it, save it. Your books stay ready for tax time."
-        actions={
-          <ButtonLink href={`${base}/scan`} size="lg">
-            <Camera className="h-5 w-5" aria-hidden /> Scan a receipt
-          </ButtonLink>
-        }
-      />
-
-      <InstallHint />
-      {toReview.length > 0 && (
-        <section className="mb-8" aria-labelledby="review-h">
-          <h2 id="review-h" className="mb-3 font-semibold">
-            Waiting for you <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900">{toReview.length}</span>
-          </h2>
-          <ReceiptTable rows={toReview} hrefBase={`${base}/receipts`} />
-        </section>
-      )}
-
-      <section aria-labelledby="month-h">
-        <div className="mb-3 flex items-center gap-2">
-          <h2 id="month-h" className="font-semibold">
+      {/* The month at a glance, on a dark card like a bank balance. */}
+      <section aria-labelledby="month-h" className="relative overflow-hidden rounded-3xl bg-ink p-5 text-white shadow-pop sm:p-7">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="relative flex items-center gap-2">
+          <h2 id="month-h" className="text-sm font-medium text-slate-300">
             {monthLabel(month)}
           </h2>
           <div className="ml-auto flex gap-1">
-            <Link href={`${home}?month=${shiftMonth(month, -1)}`} aria-label="Previous month" className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-white hover:bg-slate-50">
+            <Link href={`${home}?month=${shiftMonth(month, -1)}`} aria-label="Previous month" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </Link>
             {month < thisMonth ? (
-              <Link href={`${home}?month=${shiftMonth(month, 1)}`} aria-label="Next month" className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-white hover:bg-slate-50">
+              <Link href={`${home}?month=${shiftMonth(month, 1)}`} aria-label="Next month" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
                 <ChevronRight className="h-4 w-4" aria-hidden />
               </Link>
             ) : (
-              <span className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-slate-50 text-slate-300" aria-hidden>
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-white/5 text-white/25" aria-hidden>
                 <ChevronRight className="h-4 w-4" />
               </span>
             )}
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="Spent" value={money(summary.spent)} sub={`${summary.receipts} saved receipt${summary.receipts === 1 ? "" : "s"}`} />
-          <Stat
-            label="GST you can claim back"
-            value={money(round2(summary.gst - summary.gstAtRisk))}
-            sub={summary.gstAtRisk > 0 ? <span className="font-medium text-amber-800">{money(summary.gstAtRisk)} more at risk: missing GST numbers</span> : "Input tax credits"}
-          />
-          <Stat label="PST paid" value={money(summary.pst)} sub="Manitoba RST" />
-          <Stat label="To review" value={summary.toReview} sub={summary.toReview ? "Not in your books yet" : "All caught up"} />
-        </div>
+        <p className="figure relative mt-3 text-[40px] font-semibold leading-none sm:text-5xl">{money(summary.spent)}</p>
+        <p className="relative mt-2 text-sm text-slate-400">
+          Spent across {summary.receipts} saved receipt{summary.receipts === 1 ? "" : "s"}
+        </p>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <dl className="relative mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-white/10">
+          <div className="bg-ink-800 p-3 sm:p-4">
+            <dt className="text-xs text-slate-400">GST to claim</dt>
+            <dd className="figure mt-1 text-lg font-semibold text-brand-300 sm:text-xl">{money(round2(summary.gst - summary.gstAtRisk))}</dd>
+          </div>
+          <div className="bg-ink-800 p-3 sm:p-4">
+            <dt className="text-xs text-slate-400">GST at risk</dt>
+            <dd className={`figure mt-1 text-lg font-semibold sm:text-xl ${summary.gstAtRisk > 0 ? "text-amber-300" : "text-white"}`}>{money(summary.gstAtRisk)}</dd>
+          </div>
+          <div className="bg-ink-800 p-3 sm:p-4">
+            <dt className="text-xs text-slate-400">PST paid</dt>
+            <dd className="figure mt-1 text-lg font-semibold sm:text-xl">{money(summary.pst)}</dd>
+          </div>
+        </dl>
+
+        <div className="relative mt-5 flex gap-2">
+          <Link href={`${base}/scan`} className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 sm:flex-none text-sm font-semibold text-ink hover:bg-slate-100">
+            <Camera className="h-4 w-4" aria-hidden /> Scan<span className="hidden sm:inline"> a receipt</span>
+          </Link>
+          <Link href={`${base}/receipts`} className="inline-flex h-11 flex-1 items-center justify-center rounded-full sm:flex-none bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20">
+            All receipts
+          </Link>
+          <Link href={`${base}/reports`} className="hidden h-11 items-center rounded-full sm:inline-flex bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20">
+            Reports
+          </Link>
+        </div>
+      </section>
+
+      <div className="mt-6">
+        <InstallHint />
+      </div>
+      {toReview.length > 0 && (
+        <section className="mb-8" aria-labelledby="review-h">
+          <h2 id="review-h" className="mb-3 flex items-center gap-2 font-semibold">
+            Waiting for you <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{toReview.length}</span>
+          </h2>
+          <ReceiptTable rows={toReview} hrefBase={`${base}/receipts`} />
+        </section>
+      )}
+
+      <section aria-label="This month in detail">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <Card className="p-5">
             <h3 className="mb-4 text-sm font-semibold">Where it went</h3>
             {summary.byCategory.length ? (
@@ -77,7 +94,7 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
                       <span className="tabular font-medium">{money(c.total)}</span>
                     </div>
                     <div className="mt-1 h-2 rounded-full bg-slate-100">
-                      <div className="h-2 rounded-full bg-brand-600" style={{ width: `${Math.max(2, (c.total / max) * 100)}%` }} />
+                      <div className="h-2 rounded-full bg-ink" style={{ width: `${Math.max(2, (c.total / max) * 100)}%` }} />
                     </div>
                   </li>
                 ))}

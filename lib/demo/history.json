@@ -3370,5 +3370,67 @@
   "confidence": "high",
   "unreadable": [],
   "ai_ms": 3197
+ },
+ {
+  "id": 85,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-12-01",
+  "receipt_number": "ACCT 4471-12",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4539
+ },
+ {
+  "id": 86,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-12-04",
+  "receipt_number": "TRX 6978022",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 39.6,
+    "unit_price": 1.398,
+    "amount": 55.36
+   }
+  ],
+  "subtotal": 52.72,
+  "gst": 2.64,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 55.36,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2718
  }
 ]

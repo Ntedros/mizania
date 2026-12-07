@@ -90,5 +90,9 @@ for m in range(1, 12):
         # A repair invoice with no GST number on it: the CRA check should flag this one.
         add("Ace Appliance Repair", "2026-10-21", [("Cooler compressor repair", 1, 180.00)], tax="gst+pst", pay="debit", gst_no=False, notes="Walk-in cooler", number="1043")
 
+# Early December, before the featured receipts: the monthly bill and a fill-up, so the demo's month shows GST.
+add("Prairie Fibre Internet", "2026-12-01", [("Business internet and phone", 1, 89.60)], tax="gst+pst", pay="credit", number="ACCT 4471-12")
+add("Westway Fuel", "2026-12-04", [("Regular gas (L)", 39.6, 1.398)], tax="included", pay="credit", number=f"TRX {rnd.randint(1000000, 9999999)}")
+
 (ROOT / "lib/demo/history.json").write_text(json.dumps(out, indent=1))
 print(len(out), "receipts")
