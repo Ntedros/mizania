@@ -1,0 +1,42 @@
+"use server";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { requireSignedIn } from "@/lib/auth";
+import { receiptFields } from "./types";
+import { deleteReceipt, saveFields } from "./store";
+
+export type SaveState = { error?: string; fieldErrors?: Record<string, string> } | null;
+
+/** The review form posts its fields as one JSON blob, so line items come along in one piece. */
+export async function saveReceiptAction(_prev: SaveState, form: FormData): Promise<SaveState> {
+  await requireSignedIn();
+  const id = Number(form.get("id"));
+  if (!Number.isInteger(id)) return { error: "Missing receipt." };
+  let raw: unknown;
+  try {
+    raw = JSON.parse(String(form.get("fields") ?? "{}"));
+  } catch {
+    return { error: "The form didn't send properly. Try again." };
+  }
+  const parsed = receiptFields.safeParse(raw);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] ??= i.path[0] === "line_items" ? "Check the items: each needs a description." : i.message;
+    return { error: "Some fields need fixing.", fieldErrors };
+  }
+  const done = form.get("intent") === "save";
+  if (done && (!parsed.data.vendor || !parsed.data.receipt_date || parsed.data.total == null))
+    return { error: "Add the vendor, date and total before saving. Or keep it as a draft.", fieldErrors: { ...(!parsed.data.vendor && { vendor: "Required" }), ...(!parsed.data.receipt_date && { receipt_date: "Required" }), ...(parsed.data.total == null && { total: "Required" }) } };
+  if (!(await saveFields(id, parsed.data, done))) return { error: "This receipt no longer exists." };
+  revalidatePath("/");
+  revalidatePath("/receipts");
+  redirect(done ? `/receipts?saved=${id}` : `/receipts/${id}?draft=1`);
+}
+
+export async function deleteReceiptAction(form: FormData) {
+  await requireSignedIn();
+  const id = Number(form.get("id"));
+  if (Number.isInteger(id)) await deleteReceipt(id);
+  revalidatePath("/");
+  redirect("/receipts?deleted=1");
+}

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Mizania: deep indigo ink with a saffron accent, like a ledger and its gold scale */
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #e0e3ff;
+  --color-brand-200: #c6caff;
+  --color-brand-300: #a3a6fd;
+  --color-brand-400: #7f7ff9;
+  --color-brand-500: #6560f1;
+  --color-brand-600: #5243e5;
+  --color-brand-700: #4535ca;
+  --color-brand-800: #392ea3;
+  --color-brand-900: #312b81;
+  --color-brand-950: #1d194b;
+  --color-saffron-300: #fcd57a;
+  --color-saffron-400: #f9bd3f;
+  --color-saffron-500: #f2a114;
+
+  --color-ink: #13122b;
+  --color-muted: #5c6177;
+  --color-slate-500: #5b6779;
+  --color-line: #e6e6ef;
+  --color-canvas: #f7f7fb;
+
+  --shadow-card: 0 1px 2px rgb(19 18 43 / 0.04), 0 1px 3px rgb(19 18 43 / 0.07);
+  --shadow-pop: 0 12px 32px -8px rgb(19 18 43 / 0.28), 0 2px 6px rgb(19 18 43 / 0.08);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  @apply bg-canvas text-ink antialiased;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
