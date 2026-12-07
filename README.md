@@ -4,7 +4,7 @@ Snap a receipt. Mizania reads it, checks the math and the taxes, and keeps your 
 
 Built for Himan's Kitchen, a restaurant in Winnipeg, so the defaults are Manitoba ones: GST at 5%, PST at 7%, and restaurant categories like produce, meat and packaging.
 
-**Try the demo:** sign-in page → "Open the demo". It uses made-up sample receipts and saves nothing.
+**Live demo:** [mizania-ivory.vercel.app/demo](https://mizania-ivory.vercel.app/demo). It uses a made-up year of receipts and saves nothing.
 
 ![Review screen: the photo on the left, the fields the AI read on the right, and a warning that the total doesn't add up](docs/review.png)
 
