@@ -6,6 +6,12 @@ export const SESSION_COOKIE = "mizania_session";
 export const SESSION_DAYS = 30;
 const enc = new TextEncoder();
 
+/** True when the cookie secret is usable. Lets sign-in explain a setup mistake instead of crashing. */
+export function sessionReady() {
+  const s = process.env.SESSION_SECRET;
+  return Boolean(s && s.length >= 32) || process.env.NODE_ENV !== "production";
+}
+
 function secret() {
   const s = process.env.SESSION_SECRET;
   if (s && s.length >= 32) return s;
