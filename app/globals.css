@@ -17,6 +17,11 @@
   --color-brand-900: #0f4333;
   --color-brand-950: #07261d;
 
+  /* Gold from the logo's pivot and base: a light second accent, used sparingly. */
+  --color-gold-300: #f3d28a;
+  --color-gold-400: #e8b54a;
+  --color-gold-500: #d49a26;
+
   --color-ink: #0e1116;
   --color-ink-800: #1b1f27;
   --color-ink-700: #2a2f3a;

@@ -19,6 +19,7 @@ export function Reports({ a, base }: { a: Analysis; base: string }) {
       <PageHeader title="Reports" sub={`Saved receipts, ${span}.`} />
       <section aria-label="Twelve months at a glance" className="relative overflow-hidden rounded-3xl bg-ink p-5 text-white shadow-pop sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-gold-400/10 blur-3xl" />
         <p className="relative text-sm font-medium text-slate-300">Spent in 12 months</p>
         <p className="figure relative mt-2 text-[40px] font-semibold leading-none sm:text-5xl">{money(a.spent)}</p>
         <p className="relative mt-2 text-sm text-slate-400">{a.months.reduce((s, m) => s + m.count, 0)} saved receipts</p>

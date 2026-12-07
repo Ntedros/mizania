@@ -14,8 +14,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       {/* Dark panel: what Mizania is. On phones it shrinks to a header. */}
       <section className="relative overflow-hidden bg-ink px-6 py-8 text-white sm:px-10 lg:flex lg:flex-col lg:justify-between lg:py-12">
         <div aria-hidden className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-gold-400/10 blur-3xl" />
         <div className="relative flex items-center gap-3">
-          <Logo className="h-9 w-9 ring-1 ring-white/15 rounded-[10px]" />
+          <Logo className="h-10 w-10 rounded-[11px] ring-1 ring-white/15" />
           <span className="text-lg font-semibold tracking-tight">Mizania</span>
         </div>
         <div className="relative mt-8 max-w-md lg:mt-0">
@@ -28,7 +29,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             {POINTS.map((p) => (
               <li key={p} className="flex items-center gap-3">
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-white/10">
-                  <Check className="h-3.5 w-3.5 text-brand-300" aria-hidden />
+                  <Check className="h-3.5 w-3.5 text-gold-300" aria-hidden />
                 </span>
                 {p}
               </li>

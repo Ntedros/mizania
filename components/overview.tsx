@@ -17,6 +17,7 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
       {/* The month at a glance, on a dark card like a bank balance. */}
       <section aria-labelledby="month-h" className="relative overflow-hidden rounded-3xl bg-ink p-5 text-white shadow-pop sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-gold-400/10 blur-3xl" />
         <div className="relative flex items-center gap-2">
           <h2 id="month-h" className="text-sm font-medium text-slate-300">
             {monthLabel(month)}
@@ -58,7 +59,9 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
 
         <div className="relative mt-5 flex gap-2">
           <Link href={`${base}/scan`} className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 sm:flex-none text-sm font-semibold text-ink hover:bg-slate-100">
-            <Camera className="h-4 w-4" aria-hidden /> Scan<span className="hidden sm:inline"> a receipt</span>
+            <Camera className="h-4 w-4" aria-hidden /> <span>
+              Scan<span className="hidden sm:inline"> a receipt</span>
+            </span>
           </Link>
           <Link href={`${base}/receipts`} className="inline-flex h-11 flex-1 items-center justify-center rounded-full sm:flex-none bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20">
             All receipts
