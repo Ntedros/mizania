@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Camera, ChevronLeft, ChevronRight } from "lucide-react";
 import { ButtonLink, Card, PageHeader, Stat } from "@/components/ui";
-import { money } from "@/lib/utils";
+import { money, round2 } from "@/lib/utils";
 import { monthLabel, shiftMonth } from "@/lib/period";
 import type { MonthSummary } from "@/lib/receipt/store";
 import type { Receipt } from "@/lib/receipt/types";
@@ -56,7 +56,11 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="Spent" value={money(summary.spent)} sub={`${summary.receipts} saved receipt${summary.receipts === 1 ? "" : "s"}`} />
-          <Stat label="GST you can claim back" value={money(summary.gst)} sub="Input tax credits" />
+          <Stat
+            label="GST you can claim back"
+            value={money(round2(summary.gst - summary.gstAtRisk))}
+            sub={summary.gstAtRisk > 0 ? <span className="font-medium text-amber-800">{money(summary.gstAtRisk)} more at risk: missing GST numbers</span> : "Input tax credits"}
+          />
           <Stat label="PST paid" value={money(summary.pst)} sub="Manitoba RST" />
           <Stat label="To review" value={summary.toReview} sub={summary.toReview ? "Not in your books yet" : "All caught up"} />
         </div>

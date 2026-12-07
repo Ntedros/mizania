@@ -10,7 +10,7 @@ Built for Himan's Kitchen, a restaurant in Winnipeg, so the defaults are Manitob
 
 ## What it does
 
-1. **Scan.** Take a photo or pick several. The phone shrinks each one before upload (about 300 KB instead of 4 MB) and warns you if it looks blurry.
+1. **Scan.** Take a photo, pick several, or upload a PDF invoice. The phone shrinks each one before upload (about 300 KB instead of 4 MB) and warns you if it looks blurry.
 2. **Read.** An AI vision model reads the vendor, date, items, subtotal, GST, PST, tip, total, payment method and the card's last 4 digits. It answers in a fixed format, so every field can be checked.
 3. **Check.** Plain rules look for what people miss:
    - Subtotal + taxes + tip doesn't equal the total
@@ -18,12 +18,19 @@ Built for Himan's Kitchen, a restaurant in Winnipeg, so the defaults are Manitob
    - GST above 5% or PST above 7% (often HST from another province, or a misread)
    - Dates in the future, or more than a year old
    - The same vendor, date and total saved twice
+   - **CRA proof for claiming GST back.** From $100, a receipt needs the supplier's GST/HST number. From $500, it also needs your business name, how it was paid and what you bought. Receipts that fall short are marked "GST credit at risk".
 4. **Review.** The photo stays beside the form. Nothing counts until you press Save.
-5. **Export.** Download saved receipts as Excel or CSV for any date range. The Excel file has three sheets: Receipts, Items, and a Summary by month and category that uses live formulas, so fixes made in Excel flow through.
+5. **Vendor memory.** Save a receipt and Mizania remembers that vendor's category, card and GST number, and fills them in next time. You can see and clear what it remembers in Settings.
+6. **Reports.** Twelve months of spending, GST ready to claim by quarter (and what's at risk), top vendors, this month against last, and an **item price tracker**: the same item from the same vendor over time, and how much the price rises have cost you.
+7. **Export.** Download saved receipts as Excel or CSV for any date range. The Excel file has three sheets: Receipts, Items, and a Summary by month and category that uses live formulas, so fixes made in Excel flow through. **For your accountant** builds one zip with the Excel file and every photo and PDF, named by date and vendor. The zip is built in the browser, so a year of photos never hits the server's size limit.
+
+8. **Install it.** On a phone, add it to the home screen and it opens full screen like an app. Only the app's own files are cached on the phone, never receipts.
 
 The photo is kept with each receipt. The CRA asks businesses to keep records for six years.
 
 ![Home: what's waiting for review, this month's spending, GST to claim back, and spending by category](docs/home.png)
+
+![Reports: monthly spending, GST by quarter, and the item price tracker](docs/reports.png)
 
 ## How it's built
 
@@ -35,6 +42,7 @@ The photo is kept with each receipt. The CRA asks businesses to keep records for
 
 A few choices worth knowing:
 
+- **Vendor memory beats the AI on category, but never on what's printed.** A GST number or card on the receipt always wins over what was remembered.
 - **The AI suggests, a person decides.** What the AI read is stored separately from what was saved, so accuracy can be measured later.
 - **Bad answers don't break the form.** If the AI returns a field that doesn't make sense, that field is left blank and listed as "couldn't read". The rest is kept.
 - **Uploads are checked by their bytes**, not by the file name or what the browser says.
@@ -63,13 +71,14 @@ npm run dev
 
 Checks: `npm run check` runs lint, type checks and tests.
 
-The demo's receipt photos are drawn by `scripts/make-demo-receipts.py` from `lib/demo/receipts.json`, so the pictures always match the data.
+The demo has a made-up year of receipts. `scripts/make-demo-history.py` writes the history, and `scripts/make-demo-receipts.py` draws a photo for every receipt from the same data, so the pictures always match the numbers.
 
 ## What's next
 
 - **Google Sheets sync:** each saved receipt adds a row to a sheet you share with Mizania.
 - **Excel on OneDrive:** a live workbook instead of a download.
-- **Reports:** GST return totals by quarter, and spending trends by vendor.
+- **Split receipts:** one receipt across several categories, like a Costco run with food and cleaning.
+- **Bank matching:** match receipts to your card statement and flag the ones that are missing.
 
 ---
 

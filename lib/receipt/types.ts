@@ -24,8 +24,18 @@ export const lineItem = z.object({
 });
 export type LineItem = z.infer<typeof lineItem>;
 
+/** A GST/HST number: 9 digits, "RT", 4 digits. Stored as "123456789 RT0001". */
+export const gstNumber = z.preprocess((v) => {
+  if (v == null || v === "") return null;
+  const s = String(v).toUpperCase().replace(/[\s-]/g, "");
+  const m = s.match(/^(\d{9})RT(\d{4})$/);
+  return m ? `${m[1]} RT${m[2]}` : s;
+}, z.string().regex(/^\d{9} RT\d{4}$/, "Looks like 123456789 RT0001.").nullable());
+
 export const receiptFields = z.object({
   vendor: text(120),
+  supplier_gst_number: gstNumber,
+  billed_to: text(120),
   vendor_address: text(200),
   receipt_date: z.preprocess((v) => (v === "" ? null : v), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.").nullable()),
   receipt_number: text(60),
@@ -59,14 +69,18 @@ export type Receipt = ReceiptFields & {
   ai_model: string | null;
   ai_ms: number | null;
   error: string | null;
+  from_memory: string[];
   created_at: Date;
   updated_at: Date;
   saved_at: Date | null;
   has_image: boolean;
+  image_mime: string | null;
 };
 
 export const EMPTY: ReceiptFields = {
   vendor: null,
+  supplier_gst_number: null,
+  billed_to: null,
   vendor_address: null,
   receipt_date: null,
   receipt_number: null,

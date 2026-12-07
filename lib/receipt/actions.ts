@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireSignedIn } from "@/lib/auth";
 import { receiptFields } from "./types";
-import { deleteReceipt, saveFields } from "./store";
+import { deleteReceipt, deleteRule, saveFields } from "./store";
 
 export type SaveState = { error?: string; fieldErrors?: Record<string, string> } | null;
 
@@ -31,6 +31,13 @@ export async function saveReceiptAction(_prev: SaveState, form: FormData): Promi
   revalidatePath("/");
   revalidatePath("/receipts");
   redirect(done ? `/receipts?saved=${id}` : `/receipts/${id}?draft=1`);
+}
+
+export async function forgetVendorAction(form: FormData) {
+  await requireSignedIn();
+  const key = String(form.get("key") ?? "");
+  if (key) await deleteRule(key);
+  revalidatePath("/settings");
 }
 
 export async function deleteReceiptAction(form: FormData) {

@@ -6,7 +6,7 @@ import { Camera, CheckCircle2, ImageUp, Keyboard, Loader2, TriangleAlert, XCircl
 import { BLUR_THRESHOLD, shrinkPhoto } from "@/lib/receipt/compress";
 import { buttonClass } from "@/components/ui";
 
-type Item = { key: string; name: string; state: "preparing" | "reading" | "done" | "failed"; id?: number; error?: string; blurry?: boolean; preview?: string };
+type Item = { key: string; name: string; state: "preparing" | "reading" | "done" | "failed"; id?: number; error?: string; blurry?: boolean; preview?: string; pdf?: boolean };
 
 /** Take or pick photos, shrink them here, send them one at a time, then open the review screen. */
 export function Scanner({ aiReady }: { aiReady: boolean }) {
@@ -27,12 +27,20 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
     for (let i = 0; i < picked.length; i++) {
       const key = batch[i].key;
       try {
-        const { blob, width, height, sharpness } = await shrinkPhoto(picked[i]);
-        patch(key, { state: "reading", blurry: sharpness < BLUR_THRESHOLD, preview: URL.createObjectURL(blob) });
+        const f = picked[i];
         const fd = new FormData();
-        fd.set("image", blob, "receipt.jpg");
-        fd.set("width", String(width));
-        fd.set("height", String(height));
+        if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) {
+          // PDFs go up as they are: they're already sharp and usually small.
+          if (f.size > 4 * 1024 * 1024) throw new Error("This PDF is over 4 MB. Save a smaller copy, or take a photo instead.");
+          patch(key, { state: "reading", pdf: true });
+          fd.set("image", f, "invoice.pdf");
+        } else {
+          const { blob, width, height, sharpness } = await shrinkPhoto(f);
+          patch(key, { state: "reading", blurry: sharpness < BLUR_THRESHOLD, preview: URL.createObjectURL(blob) });
+          fd.set("image", blob, "receipt.jpg");
+          fd.set("width", String(width));
+          fd.set("height", String(height));
+        }
         const res = await fetch("/api/receipts", { method: "POST", body: fd });
         const body = (await res.json().catch(() => ({}))) as { id?: number; error?: string };
         if (!res.ok || !body.id) throw new Error(body.error || "Upload failed. Check your connection and try again.");
@@ -71,14 +79,14 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
         </button>
         <button type="button" disabled={busy} onClick={() => files.current?.click()} className={buttonClass("secondary", "xl", "h-28 w-full flex-col gap-1.5 text-lg")}>
           <ImageUp className="h-7 w-7 text-brand-700" aria-hidden />
-          Choose photos
+          Photos or PDFs
         </button>
       </div>
       <input ref={camera} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => (run(e.target.files), (e.target.value = ""))} />
-      <input ref={files} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => (run(e.target.files), (e.target.value = ""))} />
+      <input ref={files} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,.pdf" multiple className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => (run(e.target.files), (e.target.value = ""))} />
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
-        <p>Lay it flat, fill the frame, and get all four corners. Up to 20 at a time.</p>
+        <p>Lay it flat, fill the frame, and get all four corners. Emailed invoices: upload the PDF. Up to 20 at a time.</p>
         <button type="button" onClick={manual} disabled={busy} className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline disabled:opacity-60">
           <Keyboard className="h-4 w-4" aria-hidden /> Type one in instead
         </button>
@@ -91,6 +99,8 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
               {it.preview ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={it.preview} alt="" className="h-14 w-11 shrink-0 rounded-md border border-line object-cover" />
+              ) : it.pdf ? (
+                <div className="grid h-14 w-11 shrink-0 place-items-center rounded-md border border-line bg-rose-50 text-[10px] font-bold text-rose-700">PDF</div>
               ) : (
                 <div className="h-14 w-11 shrink-0 rounded-md bg-slate-100" />
               )}

@@ -1,10 +1,14 @@
 import "server-only";
 import { sql } from "@/lib/db";
 import type { AiRead, Receipt, ReceiptFields } from "./types";
+import { gstAtRisk } from "./checks";
+import type { FileMime } from "./image";
+import { applyRule, vendorKey, type VendorRule } from "./vendor-memory";
 
-const COLS = sql`r.id, r.status, r.vendor, r.vendor_address, r.receipt_date, r.receipt_number, r.payment_method, r.card_last4, r.currency,
-  r.subtotal, r.gst, r.pst, r.other_tax, r.tip, r.total, r.category, r.notes, r.line_items, r.ai_read, r.ai_model, r.ai_ms, r.error,
-  r.created_at, r.updated_at, r.saved_at, exists (select 1 from receipt_images i where i.receipt_id = r.id) as has_image`;
+const COLS = sql`r.id, r.status, r.vendor, r.supplier_gst_number, r.billed_to, r.vendor_address, r.receipt_date, r.receipt_number, r.payment_method, r.card_last4, r.currency,
+  r.subtotal, r.gst, r.pst, r.other_tax, r.tip, r.total, r.category, r.notes, r.line_items, r.ai_read, r.ai_model, r.ai_ms, r.error, r.from_memory,
+  r.created_at, r.updated_at, r.saved_at, exists (select 1 from receipt_images i where i.receipt_id = r.id) as has_image,
+  (select i.mime from receipt_images i where i.receipt_id = r.id) as image_mime`;
 
 export type ListFilter = { from?: string; to?: string; category?: string; status?: "review" | "saved" | "failed" | "all"; q?: string };
 
@@ -48,6 +52,8 @@ export async function createReceipt(img: { bytes: Buffer; mime: string; width: n
 
 const fieldsRow = (f: ReceiptFields) => ({
   vendor: f.vendor,
+  supplier_gst_number: f.supplier_gst_number,
+  billed_to: f.billed_to,
   vendor_address: f.vendor_address,
   receipt_date: f.receipt_date,
   receipt_number: f.receipt_number,
@@ -64,9 +70,10 @@ const fieldsRow = (f: ReceiptFields) => ({
 });
 
 export async function storeRead(id: number, read: AiRead, model: string, ms: number) {
-  const { confidence: _c, unreadable: _u, is_receipt, ...fields } = read;
+  const { confidence: _c, unreadable: _u, is_receipt, ...aiFields } = read;
+  const { fields, applied } = applyRule(aiFields, is_receipt ? await getRule(aiFields.vendor) : null);
   await sql`
-    update receipts set ${sql(fieldsRow(fields))}, line_items = ${sql.json(fields.line_items)}, ai_read = ${sql.json(read)},
+    update receipts set ${sql(fieldsRow(fields))}, from_memory = ${applied}, line_items = ${sql.json(fields.line_items)}, ai_read = ${sql.json(read)},
       ai_model = ${model}, ai_ms = ${ms}, status = 'review', error = ${is_receipt ? null : "This doesn't look like a receipt."}, updated_at = now()
     where id = ${id}`;
 }
@@ -76,6 +83,7 @@ export async function storeFailure(id: number, error: string) {
 }
 
 export async function saveFields(id: number, f: ReceiptFields, done: boolean) {
+  if (done) await learnRule(f);
   const [r] = await sql<{ id: number }[]>`
     update receipts set ${sql(fieldsRow(f))}, line_items = ${sql.json(f.line_items)}, error = null,
       status = ${done ? "saved" : "review"}, saved_at = ${done ? sql`coalesce(saved_at, now())` : null}, updated_at = now()
@@ -94,10 +102,10 @@ export async function getImage(id: number) {
 
 export async function getImageBase64(id: number) {
   const i = await getImage(id);
-  return i ? { base64: Buffer.from(i.bytes).toString("base64"), mime: i.mime as "image/jpeg" | "image/png" | "image/webp" } : null;
+  return i ? { base64: Buffer.from(i.bytes).toString("base64"), mime: i.mime as FileMime } : null;
 }
 
-export type MonthSummary = { receipts: number; spent: number; gst: number; pst: number; toReview: number; byCategory: { category: string; total: number; count: number }[] };
+export type MonthSummary = { receipts: number; spent: number; gst: number; pst: number; gstAtRisk: number; toReview: number; byCategory: { category: string; total: number; count: number }[] };
 
 export async function monthSummary(from: string, to: string): Promise<MonthSummary> {
   const [t] = await sql<{ receipts: number; spent: number; gst: number; pst: number }[]>`
@@ -108,10 +116,47 @@ export async function monthSummary(from: string, to: string): Promise<MonthSumma
     select coalesce(category, 'Uncategorized') as category, sum(total)::float8 as total, count(*)::int as count
     from receipts where status = 'saved' and receipt_date between ${from}::date and ${to}::date
     group by 1 order by 2 desc`;
-  return { ...t, toReview: rv.n, byCategory };
+  const taxed = await sql<Pick<ReceiptFields, "gst" | "total" | "supplier_gst_number" | "billed_to" | "payment_method" | "line_items">[]>`
+    select gst, total, supplier_gst_number, billed_to, payment_method, line_items from receipts
+    where status = 'saved' and gst > 0 and receipt_date between ${from}::date and ${to}::date`;
+  return { ...t, gstAtRisk: gstAtRisk(taxed), toReview: rv.n, byCategory };
 }
 
 export async function categoryNames() {
   const rows = await sql<{ name: string }[]>`select name from categories where active order by sort, name`;
   return rows.map((r) => r.name);
+}
+
+export async function getRule(vendor: string | null): Promise<VendorRule | null> {
+  const key = vendorKey(vendor);
+  if (!key) return null;
+  const [r] = await sql<VendorRule[]>`select vendor_key, vendor, category, payment_method, card_last4, supplier_gst_number, uses from vendor_rules where vendor_key = ${key}`;
+  return r ?? null;
+}
+
+/** Saving a receipt teaches Mizania about its vendor. The latest choice wins; blanks don't erase what it knew. */
+async function learnRule(f: ReceiptFields) {
+  const key = vendorKey(f.vendor);
+  if (!key || !f.vendor) return;
+  const card = f.payment_method === "credit" || f.payment_method === "debit" ? f.card_last4 : null;
+  await sql`
+    insert into vendor_rules (vendor_key, vendor, category, payment_method, card_last4, supplier_gst_number, uses)
+    values (${key}, ${f.vendor}, ${f.category}, ${f.payment_method}, ${card}, ${f.supplier_gst_number}, 1)
+    on conflict (vendor_key) do update set
+      vendor = excluded.vendor,
+      category = coalesce(excluded.category, vendor_rules.category),
+      payment_method = coalesce(excluded.payment_method, vendor_rules.payment_method),
+      card_last4 = case when excluded.payment_method is not null then excluded.card_last4 else vendor_rules.card_last4 end,
+      supplier_gst_number = coalesce(excluded.supplier_gst_number, vendor_rules.supplier_gst_number),
+      uses = vendor_rules.uses + 1,
+      updated_at = now()`;
+}
+
+export async function listRules() {
+  return sql<(VendorRule & { updated_at: Date })[]>`
+    select vendor_key, vendor, category, payment_method, card_last4, supplier_gst_number, uses, updated_at from vendor_rules order by uses desc, vendor`;
+}
+
+export async function deleteRule(key: string) {
+  await sql`delete from vendor_rules where vendor_key = ${key}`;
 }

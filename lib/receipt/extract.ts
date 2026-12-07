@@ -2,6 +2,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { aiRead, type AiRead } from "./types";
 import { CATEGORIES } from "./categories";
+import type { FileMime } from "./image";
 
 /**
  * Reads one receipt photo with a vision model and returns structured fields.
@@ -26,6 +27,8 @@ const TOOL: Anthropic.Tool = {
       unreadable: { type: "array", items: { type: "string" }, description: "Fields you could not read clearly, in plain words." },
       vendor: { ...str, description: "Business name as printed." },
       vendor_address: str,
+      supplier_gst_number: { ...str, description: "The supplier's GST/HST registration number, usually printed as GST# or HST#: 9 digits, then RT, then 4 digits." },
+      billed_to: { ...str, description: "The buyer's name, if the invoice is made out to someone (Bill to, Sold to, Customer)." },
       receipt_date: { ...str, description: "YYYY-MM-DD. Canadian receipts may print DD/MM/YY or MM/DD/YY: use the context to decide." },
       receipt_number: { ...str, description: "Invoice, transaction or receipt number." },
       payment_method: { type: ["string", "null"], enum: ["cash", "debit", "credit", "cheque", "e-transfer", "other", null] },
@@ -49,12 +52,13 @@ const TOOL: Anthropic.Tool = {
   },
 };
 
-const PROMPT = `This is a receipt or invoice for a small restaurant in Winnipeg, Manitoba.
+const PROMPT = `This is a receipt or invoice (a photo or a PDF) for a small restaurant in Winnipeg, Manitoba.
 Read it and call record_receipt. Rules:
 - Copy what is printed. Don't guess. Use null for anything you can't see, and list it in "unreadable".
 - Money as plain numbers (12.5, not "$12.50"). Discounts as negative line items.
 - Taxes: GST is 5%, PST (also called RST) is 7%. Keep them apart. Don't count tax inside line items.
 - Only the last 4 digits of any card number.
+- Look for the supplier's GST/HST number. It's often small, near the top or bottom.
 - If it's not a receipt or invoice, set is_receipt to false and leave the rest null.`;
 
 export class ReadError extends Error {}
@@ -63,7 +67,7 @@ export function hasReader() {
   return Boolean(process.env.ANTHROPIC_API_KEY);
 }
 
-export async function readReceipt(image: { base64: string; mime: "image/jpeg" | "image/png" | "image/webp" }): Promise<{ read: AiRead; ms: number; model: string }> {
+export async function readReceipt(image: { base64: string; mime: FileMime }): Promise<{ read: AiRead; ms: number; model: string }> {
   if (!hasReader()) throw new ReadError("The AI reader isn't set up yet. Add ANTHROPIC_API_KEY, or type the receipt in by hand.");
   const client = new Anthropic({ maxRetries: 2, timeout: 60_000 });
   const started = Date.now();
@@ -78,7 +82,9 @@ export async function readReceipt(image: { base64: string; mime: "image/jpeg" | 
         {
           role: "user",
           content: [
-            { type: "image", source: { type: "base64", media_type: image.mime, data: image.base64 } },
+            image.mime === "application/pdf"
+              ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: image.base64 } }
+              : { type: "image", source: { type: "base64", media_type: image.mime, data: image.base64 } },
             { type: "text", text: PROMPT },
           ],
         },
@@ -102,7 +108,7 @@ export function parseRead(input: unknown): AiRead {
     return r.success ? [r.data] : [];
   });
   const merged = { unreadable: [], is_receipt: true, confidence: "medium", ...raw, line_items: cleanItems };
-  for (const k of ["vendor_address", "receipt_number", "payment_method", "card_last4", "subtotal", "gst", "pst", "other_tax", "tip", "category", "notes"]) if (!(k in merged)) (merged as Record<string, unknown>)[k] = null;
+  for (const k of ["supplier_gst_number", "billed_to", "vendor_address", "receipt_number", "payment_method", "card_last4", "subtotal", "gst", "pst", "other_tax", "tip", "category", "notes"]) if (!(k in merged)) (merged as Record<string, unknown>)[k] = null;
   const r = aiRead.safeParse(merged);
   if (r.success) return r.data;
   // Keep what's valid: null out each field that failed.

@@ -56,6 +56,10 @@ export function checkReceipt(r: ReceiptFields, ctx: { today: string; duplicateOf
   if ((r.payment_method === "credit" || r.payment_method === "debit") && !r.card_last4) out.push({ level: "info", field: "card_last4", text: "Add the last 4 digits of the card to match this against your statement." });
   if (!r.category) out.push({ level: "warn", field: "category", text: "Pick a category." });
 
+  // CRA proof for claiming GST back (input tax credits).
+  const itc = itcStatus(r);
+  if (itc.state === "at_risk") out.push({ level: "warn", field: itc.field, text: itc.text });
+
   if (ctx.duplicateOf)
     out.push({ level: "warn", text: `This looks like a receipt you already saved (#${ctx.duplicateOf.id}, same vendor, date and total). Delete it if it's a duplicate.` });
 
@@ -67,4 +71,33 @@ export function claimableGst(rows: { receipt_date: string | null; gst: number | 
   const by = new Map<string, number>();
   for (const r of rows) if (r.receipt_date && r.gst) by.set(r.receipt_date.slice(0, 7), round2((by.get(r.receipt_date.slice(0, 7)) ?? 0) + r.gst));
   return by;
+}
+
+/**
+ * What the CRA needs on a receipt before you can claim its GST back, by the receipt's total:
+ * under $100: vendor, date and total. $100 to $499.99: also the supplier's GST/HST number.
+ * $500 and up: also your name, the payment terms and a description of what you bought.
+ * Only matters when GST was charged. Thresholds: Input Tax Credit Information (GST/HST) Regulations.
+ */
+export const ITC_GST_NUMBER_FROM = 100;
+/** GST you paid but may not be able to claim back, because the receipts are missing what the CRA asks for. */
+export function gstAtRisk(rows: Parameters<typeof itcStatus>[0][]) {
+  return round2(rows.reduce((s, r) => s + (itcStatus(r).state === "at_risk" ? (r.gst ?? 0) : 0), 0));
+}
+
+export const ITC_FULL_FROM = 500;
+
+export type ItcStatus = { state: "no_gst" | "ok" | "at_risk"; field?: keyof ReceiptFields | "line_items"; text: string };
+
+export function itcStatus(r: Pick<ReceiptFields, "gst" | "total" | "supplier_gst_number" | "billed_to" | "payment_method" | "line_items">): ItcStatus {
+  if (!r.gst || r.gst <= 0 || r.total == null) return { state: "no_gst", text: "No GST to claim back." };
+  const amt = Math.abs(r.total);
+  if (amt >= ITC_GST_NUMBER_FROM && !r.supplier_gst_number)
+    return { state: "at_risk", field: "supplier_gst_number", text: `GST credit at risk: for $${ITC_GST_NUMBER_FROM} and up, the CRA wants the supplier's GST number. Find it on the receipt, or ask the supplier for a proper invoice.` };
+  if (amt >= ITC_FULL_FROM) {
+    const missing = [!r.billed_to && "your business name", !r.payment_method && "how it was paid", !r.line_items.length && "what you bought"].filter(Boolean);
+    if (missing.length)
+      return { state: "at_risk", field: !r.billed_to ? "billed_to" : !r.payment_method ? "payment_method" : "line_items", text: `GST credit at risk: for $${ITC_FULL_FROM} and up, the invoice should show ${missing.join(", ")}. Ask the supplier for a full invoice.` };
+  }
+  return { state: "ok", text: "Has what the CRA needs to claim the GST back." };
 }

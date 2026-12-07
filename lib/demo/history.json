@@ -1,0 +1,3374 @@
+[
+ {
+  "id": 1,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-01-03",
+  "receipt_number": "PR-88778",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 22.0,
+    "amount": 22.0
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 29.5,
+    "amount": 29.5
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.5,
+    "amount": 17.0
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.75,
+    "amount": 7.5
+   }
+  ],
+  "subtotal": 76.0,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 76.0,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3872
+ },
+ {
+  "id": 2,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-01-23",
+  "receipt_number": "PR-86876",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 22.0,
+    "amount": 22.0
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 29.5,
+    "amount": 29.5
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.5,
+    "amount": 17.0
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.75,
+    "amount": 9.0
+   }
+  ],
+  "subtotal": 77.5,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 77.5,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3503
+ },
+ {
+  "id": 3,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-01-10",
+  "receipt_number": "RE-22851",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 6.4,
+    "unit_price": 13.49,
+    "amount": 86.34
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 5,
+    "unit_price": 11.29,
+    "amount": 56.45
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 8,
+    "unit_price": 7.29,
+    "amount": 58.32
+   }
+  ],
+  "subtotal": 201.11,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 201.11,
+  "category": "Meat and seafood",
+  "notes": "Weekend specials",
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3520
+ },
+ {
+  "id": 4,
+  "status": "saved",
+  "vendor": "Spice Route Market",
+  "vendor_address": "388 Ellice Ave, Winnipeg MB",
+  "receipt_date": "2026-01-05",
+  "receipt_number": "SP-99807",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "812775903 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Berbere 2 kg",
+    "quantity": 1,
+    "unit_price": 34.0,
+    "amount": 34.0
+   },
+   {
+    "description": "Basmati rice 20 kg",
+    "quantity": 1,
+    "unit_price": 39.99,
+    "amount": 39.99
+   },
+   {
+    "description": "Red lentils 10 kg",
+    "quantity": 1,
+    "unit_price": 22.5,
+    "amount": 22.5
+   }
+  ],
+  "subtotal": 96.49,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 96.49,
+  "category": "Dry goods and spices",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3604
+ },
+ {
+  "id": 5,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-01-18",
+  "receipt_number": "NO-42966",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 44.0,
+    "amount": 44.0
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 34.0,
+    "amount": 34.0
+   },
+   {
+    "description": "Dinner napkins case",
+    "quantity": 1,
+    "unit_price": 29.99,
+    "amount": 29.99
+   }
+  ],
+  "subtotal": 107.99,
+  "gst": 5.4,
+  "pst": 7.56,
+  "other_tax": null,
+  "tip": null,
+  "total": 120.95,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3312
+ },
+ {
+  "id": 6,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-01-12",
+  "receipt_number": "BE-59328",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 40.0,
+    "amount": 80.0
+   }
+  ],
+  "subtotal": 80.0,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 80.0,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4127
+ },
+ {
+  "id": 7,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-01-26",
+  "receipt_number": "TRX 6710873",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 43.29,
+    "unit_price": 1.262,
+    "amount": 54.63
+   }
+  ],
+  "subtotal": 52.03,
+  "gst": 2.6,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 54.63,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2783
+ },
+ {
+  "id": 8,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-01-01",
+  "receipt_number": "ACCT 4471-01",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3741
+ },
+ {
+  "id": 9,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-02-10",
+  "receipt_number": "PR-94514",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 22.59,
+    "amount": 22.59
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 29.91,
+    "amount": 29.91
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.61,
+    "amount": 17.22
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.76,
+    "amount": 9.12
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 9.89,
+    "amount": 9.89
+   }
+  ],
+  "subtotal": 88.73,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 88.73,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4041
+ },
+ {
+  "id": 10,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-02-26",
+  "receipt_number": "PR-58345",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 22.59,
+    "amount": 22.59
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 29.91,
+    "amount": 29.91
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.61,
+    "amount": 17.22
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.76,
+    "amount": 7.6
+   }
+  ],
+  "subtotal": 77.32,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 77.32,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3344
+ },
+ {
+  "id": 11,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-02-17",
+  "receipt_number": "RE-82672",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 8.2,
+    "unit_price": 13.63,
+    "amount": 111.77
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 5,
+    "unit_price": 11.4,
+    "amount": 57.0
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 10,
+    "unit_price": 7.34,
+    "amount": 73.4
+   }
+  ],
+  "subtotal": 242.17,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 242.17,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3620
+ },
+ {
+  "id": 12,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-02-11",
+  "receipt_number": "NO-88664",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 44.36,
+    "amount": 44.36
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 34.23,
+    "amount": 34.23
+   },
+   {
+    "description": "Dinner napkins case",
+    "quantity": 1,
+    "unit_price": 29.99,
+    "amount": 29.99
+   }
+  ],
+  "subtotal": 108.58,
+  "gst": 5.43,
+  "pst": 7.6,
+  "other_tax": null,
+  "tip": null,
+  "total": 121.61,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4392
+ },
+ {
+  "id": 13,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-02-16",
+  "receipt_number": "BE-62186",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 40.36,
+    "amount": 80.72
+   }
+  ],
+  "subtotal": 80.72,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 80.72,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4477
+ },
+ {
+  "id": 14,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-02-26",
+  "receipt_number": "TRX 8045862",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 38.36,
+    "unit_price": 1.274,
+    "amount": 48.87
+   }
+  ],
+  "subtotal": 46.54,
+  "gst": 2.33,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 48.87,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3755
+ },
+ {
+  "id": 15,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-02-01",
+  "receipt_number": "ACCT 4471-02",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4496
+ },
+ {
+  "id": 16,
+  "status": "saved",
+  "vendor": "Clearwater Cleaning Supply",
+  "vendor_address": "1180 Notre Dame Ave, Winnipeg MB",
+  "receipt_date": "2026-02-19",
+  "receipt_number": "CL-77233",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "804417262 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Kitchen degreaser 4L",
+    "quantity": 2,
+    "unit_price": 17.63,
+    "amount": 35.26
+   },
+   {
+    "description": "Food-safe sanitizer 4L",
+    "quantity": 1,
+    "unit_price": 21.13,
+    "amount": 21.13
+   },
+   {
+    "description": "Nitrile gloves box L",
+    "quantity": 2,
+    "unit_price": 12.08,
+    "amount": 24.16
+   }
+  ],
+  "subtotal": 80.55,
+  "gst": 4.03,
+  "pst": 5.64,
+  "other_tax": null,
+  "tip": null,
+  "total": 90.22,
+  "category": "Cleaning and supplies",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3660
+ },
+ {
+  "id": 17,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-03-02",
+  "receipt_number": "PR-78579",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 23.18,
+    "amount": 23.18
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 30.32,
+    "amount": 30.32
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 8.73,
+    "amount": 8.73
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.77,
+    "amount": 7.7
+   }
+  ],
+  "subtotal": 69.93,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 69.93,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4416
+ },
+ {
+  "id": 18,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-03-25",
+  "receipt_number": "PR-73191",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 23.18,
+    "amount": 23.18
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 30.32,
+    "amount": 30.32
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 8.73,
+    "amount": 8.73
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.77,
+    "amount": 9.24
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.02,
+    "amount": 10.02
+   }
+  ],
+  "subtotal": 81.49,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 81.49,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4411
+ },
+ {
+  "id": 19,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-03-10",
+  "receipt_number": "RE-81517",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 6.4,
+    "unit_price": 13.76,
+    "amount": 88.06
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 6,
+    "unit_price": 11.51,
+    "amount": 69.06
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 10,
+    "unit_price": 7.4,
+    "amount": 74.0
+   }
+  ],
+  "subtotal": 231.12,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 231.12,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3114
+ },
+ {
+  "id": 20,
+  "status": "saved",
+  "vendor": "Spice Route Market",
+  "vendor_address": "388 Ellice Ave, Winnipeg MB",
+  "receipt_date": "2026-03-22",
+  "receipt_number": "SP-62701",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "812775903 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Berbere 2 kg",
+    "quantity": 1,
+    "unit_price": 34.73,
+    "amount": 34.73
+   },
+   {
+    "description": "Basmati rice 20 kg",
+    "quantity": 1,
+    "unit_price": 40.54,
+    "amount": 40.54
+   },
+   {
+    "description": "Red lentils 10 kg",
+    "quantity": 1,
+    "unit_price": 22.86,
+    "amount": 22.86
+   }
+  ],
+  "subtotal": 98.13,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 98.13,
+  "category": "Dry goods and spices",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3971
+ },
+ {
+  "id": 21,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-03-17",
+  "receipt_number": "NO-94785",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 44.73,
+    "amount": 44.73
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 34.45,
+    "amount": 34.45
+   }
+  ],
+  "subtotal": 79.18,
+  "gst": 3.96,
+  "pst": 5.54,
+  "other_tax": null,
+  "tip": null,
+  "total": 88.68,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3627
+ },
+ {
+  "id": 22,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-03-16",
+  "receipt_number": "BE-62684",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 40.73,
+    "amount": 81.46
+   }
+  ],
+  "subtotal": 81.46,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 81.46,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3486
+ },
+ {
+  "id": 23,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-03-16",
+  "receipt_number": "TRX 5513674",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 38.83,
+    "unit_price": 1.286,
+    "amount": 49.94
+   }
+  ],
+  "subtotal": 47.56,
+  "gst": 2.38,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 49.94,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2618
+ },
+ {
+  "id": 24,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-03-01",
+  "receipt_number": "ACCT 4471-03",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2667
+ },
+ {
+  "id": 25,
+  "status": "saved",
+  "vendor": "Kitchen Depot Equipment",
+  "vendor_address": "1650 Wall St, Winnipeg MB",
+  "receipt_date": "2026-03-18",
+  "receipt_number": "KI-29640",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "857340019 RT0001",
+  "billed_to": "Sample Bistro",
+  "line_items": [
+   {
+    "description": "Commercial blender 3.5 HP",
+    "quantity": 1,
+    "unit_price": 649.0,
+    "amount": 649.0
+   }
+  ],
+  "subtotal": 649.0,
+  "gst": 32.45,
+  "pst": 45.43,
+  "other_tax": null,
+  "tip": null,
+  "total": 726.88,
+  "category": "Kitchen equipment",
+  "notes": "Replaced the old blender",
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3942
+ },
+ {
+  "id": 26,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-04-11",
+  "receipt_number": "PR-36193",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 23.77,
+    "amount": 23.77
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 30.73,
+    "amount": 30.73
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.84,
+    "amount": 17.68
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.78,
+    "amount": 9.36
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.16,
+    "amount": 10.16
+   }
+  ],
+  "subtotal": 91.7,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 91.7,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3132
+ },
+ {
+  "id": 27,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-04-26",
+  "receipt_number": "PR-75163",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 23.77,
+    "amount": 23.77
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 30.73,
+    "amount": 30.73
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.84,
+    "amount": 17.68
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.78,
+    "amount": 9.36
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.16,
+    "amount": 10.16
+   }
+  ],
+  "subtotal": 91.7,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 91.7,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4254
+ },
+ {
+  "id": 28,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-04-16",
+  "receipt_number": "RE-22894",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 6.4,
+    "unit_price": 13.9,
+    "amount": 88.96
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 6,
+    "unit_price": 11.62,
+    "amount": 69.72
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 10,
+    "unit_price": 7.45,
+    "amount": 74.5
+   }
+  ],
+  "subtotal": 233.18,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 233.18,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3497
+ },
+ {
+  "id": 29,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-04-24",
+  "receipt_number": "NO-33992",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 45.09,
+    "amount": 45.09
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 34.68,
+    "amount": 34.68
+   },
+   {
+    "description": "Dinner napkins case",
+    "quantity": 1,
+    "unit_price": 29.99,
+    "amount": 29.99
+   }
+  ],
+  "subtotal": 109.76,
+  "gst": 5.49,
+  "pst": 7.68,
+  "other_tax": null,
+  "tip": null,
+  "total": 122.93,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4580
+ },
+ {
+  "id": 30,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-04-14",
+  "receipt_number": "BE-72802",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 41.09,
+    "amount": 82.18
+   }
+  ],
+  "subtotal": 82.18,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 82.18,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4525
+ },
+ {
+  "id": 31,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-04-12",
+  "receipt_number": "TRX 9362112",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 43.43,
+    "unit_price": 1.298,
+    "amount": 56.37
+   }
+  ],
+  "subtotal": 53.69,
+  "gst": 2.68,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 56.37,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3358
+ },
+ {
+  "id": 32,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-04-01",
+  "receipt_number": "ACCT 4471-04",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2797
+ },
+ {
+  "id": 33,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-05-05",
+  "receipt_number": "PR-11839",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 24.36,
+    "amount": 24.36
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 31.14,
+    "amount": 31.14
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.95,
+    "amount": 17.9
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.79,
+    "amount": 7.9
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.3,
+    "amount": 10.3
+   }
+  ],
+  "subtotal": 91.6,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 91.6,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2788
+ },
+ {
+  "id": 34,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-05-15",
+  "receipt_number": "PR-36056",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 24.36,
+    "amount": 24.36
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 31.14,
+    "amount": 31.14
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 8.95,
+    "amount": 17.9
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.79,
+    "amount": 7.9
+   }
+  ],
+  "subtotal": 81.3,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 81.3,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3107
+ },
+ {
+  "id": 35,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-05-06",
+  "receipt_number": "RE-51083",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 6.4,
+    "unit_price": 14.04,
+    "amount": 89.86
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 6,
+    "unit_price": 11.73,
+    "amount": 70.38
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 10,
+    "unit_price": 7.51,
+    "amount": 75.1
+   }
+  ],
+  "subtotal": 235.34,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 235.34,
+  "category": "Meat and seafood",
+  "notes": "Weekend specials",
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3961
+ },
+ {
+  "id": 36,
+  "status": "saved",
+  "vendor": "Spice Route Market",
+  "vendor_address": "388 Ellice Ave, Winnipeg MB",
+  "receipt_date": "2026-05-23",
+  "receipt_number": "SP-85272",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "812775903 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Berbere 2 kg",
+    "quantity": 1,
+    "unit_price": 35.45,
+    "amount": 35.45
+   },
+   {
+    "description": "Basmati rice 20 kg",
+    "quantity": 1,
+    "unit_price": 41.08,
+    "amount": 41.08
+   },
+   {
+    "description": "Red lentils 10 kg",
+    "quantity": 1,
+    "unit_price": 23.23,
+    "amount": 23.23
+   }
+  ],
+  "subtotal": 99.76,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 99.76,
+  "category": "Dry goods and spices",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4175
+ },
+ {
+  "id": 37,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-05-23",
+  "receipt_number": "NO-27676",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 45.45,
+    "amount": 45.45
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 34.91,
+    "amount": 34.91
+   }
+  ],
+  "subtotal": 80.36,
+  "gst": 4.02,
+  "pst": 5.63,
+  "other_tax": null,
+  "tip": null,
+  "total": 90.01,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3717
+ },
+ {
+  "id": 38,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-05-08",
+  "receipt_number": "BE-71994",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 41.45,
+    "amount": 82.9
+   }
+  ],
+  "subtotal": 82.9,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 82.9,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3804
+ },
+ {
+  "id": 39,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-05-14",
+  "receipt_number": "TRX 9467819",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 47.46,
+    "unit_price": 1.31,
+    "amount": 62.17
+   }
+  ],
+  "subtotal": 59.21,
+  "gst": 2.96,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 62.17,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3195
+ },
+ {
+  "id": 40,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-05-01",
+  "receipt_number": "ACCT 4471-05",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2772
+ },
+ {
+  "id": 41,
+  "status": "saved",
+  "vendor": "Clearwater Cleaning Supply",
+  "vendor_address": "1180 Notre Dame Ave, Winnipeg MB",
+  "receipt_date": "2026-05-17",
+  "receipt_number": "CL-97628",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "804417262 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Kitchen degreaser 4L",
+    "quantity": 2,
+    "unit_price": 18.04,
+    "amount": 36.08
+   },
+   {
+    "description": "Food-safe sanitizer 4L",
+    "quantity": 1,
+    "unit_price": 21.54,
+    "amount": 21.54
+   },
+   {
+    "description": "Nitrile gloves box L",
+    "quantity": 2,
+    "unit_price": 12.35,
+    "amount": 24.7
+   }
+  ],
+  "subtotal": 82.32,
+  "gst": 4.12,
+  "pst": 5.76,
+  "other_tax": null,
+  "tip": null,
+  "total": 92.2,
+  "category": "Cleaning and supplies",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2927
+ },
+ {
+  "id": 42,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-06-04",
+  "receipt_number": "PR-29468",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 24.95,
+    "amount": 24.95
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 31.55,
+    "amount": 31.55
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 9.07,
+    "amount": 18.14
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.8,
+    "amount": 9.6
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.43,
+    "amount": 10.43
+   }
+  ],
+  "subtotal": 94.67,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 94.67,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3665
+ },
+ {
+  "id": 43,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-06-18",
+  "receipt_number": "PR-61032",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 24.95,
+    "amount": 24.95
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 31.55,
+    "amount": 31.55
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 9.07,
+    "amount": 18.14
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.8,
+    "amount": 8.0
+   }
+  ],
+  "subtotal": 82.64,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 82.64,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4418
+ },
+ {
+  "id": 44,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-06-05",
+  "receipt_number": "RE-13380",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 6.4,
+    "unit_price": 14.17,
+    "amount": 90.69
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 6,
+    "unit_price": 11.84,
+    "amount": 71.04
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 10,
+    "unit_price": 7.56,
+    "amount": 75.6
+   }
+  ],
+  "subtotal": 237.33,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 237.33,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2652
+ },
+ {
+  "id": 45,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-06-24",
+  "receipt_number": "NO-99495",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 45.82,
+    "amount": 45.82
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 35.14,
+    "amount": 35.14
+   },
+   {
+    "description": "Dinner napkins case",
+    "quantity": 1,
+    "unit_price": 29.99,
+    "amount": 29.99
+   }
+  ],
+  "subtotal": 110.95,
+  "gst": 5.55,
+  "pst": 7.77,
+  "other_tax": null,
+  "tip": null,
+  "total": 124.27,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3221
+ },
+ {
+  "id": 46,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-06-15",
+  "receipt_number": "BE-52735",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 41.82,
+    "amount": 83.64
+   }
+  ],
+  "subtotal": 83.64,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 83.64,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4471
+ },
+ {
+  "id": 47,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-06-13",
+  "receipt_number": "TRX 8827960",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 41.47,
+    "unit_price": 1.322,
+    "amount": 54.82
+   }
+  ],
+  "subtotal": 52.21,
+  "gst": 2.61,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 54.82,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3770
+ },
+ {
+  "id": 48,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-06-01",
+  "receipt_number": "ACCT 4471-06",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3866
+ },
+ {
+  "id": 49,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-07-04",
+  "receipt_number": "PR-54095",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 25.55,
+    "amount": 25.55
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 31.95,
+    "amount": 31.95
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 9.18,
+    "amount": 9.18
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.8,
+    "amount": 8.0
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.57,
+    "amount": 10.57
+   }
+  ],
+  "subtotal": 85.25,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 85.25,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3539
+ },
+ {
+  "id": 50,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-07-24",
+  "receipt_number": "PR-14476",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 25.55,
+    "amount": 25.55
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 31.95,
+    "amount": 31.95
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 9.18,
+    "amount": 9.18
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.8,
+    "amount": 8.0
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.57,
+    "amount": 10.57
+   }
+  ],
+  "subtotal": 85.25,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 85.25,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3000
+ },
+ {
+  "id": 51,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-07-23",
+  "receipt_number": "RE-93997",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 7.1,
+    "unit_price": 14.31,
+    "amount": 101.6
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 5,
+    "unit_price": 11.94,
+    "amount": 59.7
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 8,
+    "unit_price": 7.62,
+    "amount": 60.96
+   }
+  ],
+  "subtotal": 222.26,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 222.26,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2986
+ },
+ {
+  "id": 52,
+  "status": "saved",
+  "vendor": "Spice Route Market",
+  "vendor_address": "388 Ellice Ave, Winnipeg MB",
+  "receipt_date": "2026-07-20",
+  "receipt_number": "SP-98949",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "812775903 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Berbere 2 kg",
+    "quantity": 1,
+    "unit_price": 36.18,
+    "amount": 36.18
+   },
+   {
+    "description": "Basmati rice 20 kg",
+    "quantity": 1,
+    "unit_price": 41.63,
+    "amount": 41.63
+   },
+   {
+    "description": "Red lentils 10 kg",
+    "quantity": 1,
+    "unit_price": 23.59,
+    "amount": 23.59
+   }
+  ],
+  "subtotal": 101.4,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 101.4,
+  "category": "Dry goods and spices",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4397
+ },
+ {
+  "id": 53,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-07-08",
+  "receipt_number": "NO-79459",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 46.18,
+    "amount": 46.18
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 35.36,
+    "amount": 35.36
+   },
+   {
+    "description": "Dinner napkins case",
+    "quantity": 1,
+    "unit_price": 29.99,
+    "amount": 29.99
+   }
+  ],
+  "subtotal": 111.53,
+  "gst": 5.58,
+  "pst": 7.81,
+  "other_tax": null,
+  "tip": null,
+  "total": 124.92,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3047
+ },
+ {
+  "id": 54,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-07-17",
+  "receipt_number": "BE-28051",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 42.18,
+    "amount": 84.36
+   }
+  ],
+  "subtotal": 84.36,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 84.36,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2928
+ },
+ {
+  "id": 55,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-07-15",
+  "receipt_number": "TRX 8136260",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 40.07,
+    "unit_price": 1.334,
+    "amount": 53.45
+   }
+  ],
+  "subtotal": 50.9,
+  "gst": 2.55,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 53.45,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3691
+ },
+ {
+  "id": 56,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-07-01",
+  "receipt_number": "ACCT 4471-07",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3448
+ },
+ {
+  "id": 57,
+  "status": "saved",
+  "vendor": "Portage Hardware & Co",
+  "vendor_address": "610 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-07-09",
+  "receipt_number": "PO-20309",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "745560127 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Door closer",
+    "quantity": 1,
+    "unit_price": 58.99,
+    "amount": 58.99
+   },
+   {
+    "description": "Screws assorted",
+    "quantity": 1,
+    "unit_price": 7.49,
+    "amount": 7.49
+   }
+  ],
+  "subtotal": 66.48,
+  "gst": 3.32,
+  "pst": 4.65,
+  "other_tax": null,
+  "tip": null,
+  "total": 74.45,
+  "category": "Repairs and maintenance",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3384
+ },
+ {
+  "id": 58,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-08-06",
+  "receipt_number": "PR-70806",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 26.14,
+    "amount": 26.14
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 32.36,
+    "amount": 32.36
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 9.3,
+    "amount": 9.3
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.81,
+    "amount": 9.72
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.7,
+    "amount": 10.7
+   }
+  ],
+  "subtotal": 88.22,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 88.22,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3619
+ },
+ {
+  "id": 59,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-08-21",
+  "receipt_number": "PR-78070",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 26.14,
+    "amount": 26.14
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 32.36,
+    "amount": 32.36
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 2,
+    "unit_price": 9.3,
+    "amount": 18.6
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.81,
+    "amount": 9.72
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.7,
+    "amount": 10.7
+   }
+  ],
+  "subtotal": 97.52,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 97.52,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3587
+ },
+ {
+  "id": 60,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-08-17",
+  "receipt_number": "RE-40321",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 6.4,
+    "unit_price": 14.44,
+    "amount": 92.42
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 6,
+    "unit_price": 12.05,
+    "amount": 72.3
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 8,
+    "unit_price": 7.67,
+    "amount": 61.36
+   }
+  ],
+  "subtotal": 226.08,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 226.08,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2610
+ },
+ {
+  "id": 61,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-08-10",
+  "receipt_number": "NO-94630",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 46.55,
+    "amount": 46.55
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 35.59,
+    "amount": 35.59
+   }
+  ],
+  "subtotal": 82.14,
+  "gst": 4.11,
+  "pst": 5.75,
+  "other_tax": null,
+  "tip": null,
+  "total": 92.0,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3276
+ },
+ {
+  "id": 62,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-08-14",
+  "receipt_number": "BE-81442",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 42.55,
+    "amount": 85.1
+   }
+  ],
+  "subtotal": 85.1,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 85.1,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4204
+ },
+ {
+  "id": 63,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-08-15",
+  "receipt_number": "TRX 6904743",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 47.5,
+    "unit_price": 1.346,
+    "amount": 63.94
+   }
+  ],
+  "subtotal": 60.9,
+  "gst": 3.04,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 63.94,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4333
+ },
+ {
+  "id": 64,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-08-01",
+  "receipt_number": "ACCT 4471-08",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2921
+ },
+ {
+  "id": 65,
+  "status": "saved",
+  "vendor": "Clearwater Cleaning Supply",
+  "vendor_address": "1180 Notre Dame Ave, Winnipeg MB",
+  "receipt_date": "2026-08-15",
+  "receipt_number": "CL-83662",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "804417262 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Kitchen degreaser 4L",
+    "quantity": 2,
+    "unit_price": 18.44,
+    "amount": 36.88
+   },
+   {
+    "description": "Food-safe sanitizer 4L",
+    "quantity": 1,
+    "unit_price": 21.94,
+    "amount": 21.94
+   },
+   {
+    "description": "Nitrile gloves box L",
+    "quantity": 2,
+    "unit_price": 12.63,
+    "amount": 25.26
+   }
+  ],
+  "subtotal": 84.08,
+  "gst": 4.2,
+  "pst": 5.89,
+  "other_tax": null,
+  "tip": null,
+  "total": 94.17,
+  "category": "Cleaning and supplies",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4007
+ },
+ {
+  "id": 66,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-09-11",
+  "receipt_number": "PR-46762",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 26.73,
+    "amount": 26.73
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 32.77,
+    "amount": 32.77
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 9.41,
+    "amount": 9.41
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.82,
+    "amount": 8.2
+   }
+  ],
+  "subtotal": 77.11,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 77.11,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3738
+ },
+ {
+  "id": 67,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-09-24",
+  "receipt_number": "PR-97858",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 26.73,
+    "amount": 26.73
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 32.77,
+    "amount": 32.77
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 9.41,
+    "amount": 9.41
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.82,
+    "amount": 9.84
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.84,
+    "amount": 10.84
+   }
+  ],
+  "subtotal": 89.59,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 89.59,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3738
+ },
+ {
+  "id": 68,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-09-07",
+  "receipt_number": "RE-32449",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 6.4,
+    "unit_price": 14.58,
+    "amount": 93.31
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 6,
+    "unit_price": 12.16,
+    "amount": 72.96
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 8,
+    "unit_price": 7.73,
+    "amount": 61.84
+   }
+  ],
+  "subtotal": 228.11,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 228.11,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2817
+ },
+ {
+  "id": 69,
+  "status": "saved",
+  "vendor": "Spice Route Market",
+  "vendor_address": "388 Ellice Ave, Winnipeg MB",
+  "receipt_date": "2026-09-06",
+  "receipt_number": "SP-56694",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "812775903 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Berbere 2 kg",
+    "quantity": 1,
+    "unit_price": 36.91,
+    "amount": 36.91
+   },
+   {
+    "description": "Basmati rice 20 kg",
+    "quantity": 1,
+    "unit_price": 42.17,
+    "amount": 42.17
+   },
+   {
+    "description": "Red lentils 10 kg",
+    "quantity": 1,
+    "unit_price": 23.95,
+    "amount": 23.95
+   }
+  ],
+  "subtotal": 103.03,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 103.03,
+  "category": "Dry goods and spices",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4079
+ },
+ {
+  "id": 70,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-09-13",
+  "receipt_number": "NO-23935",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 46.91,
+    "amount": 46.91
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 35.82,
+    "amount": 35.82
+   }
+  ],
+  "subtotal": 82.73,
+  "gst": 4.14,
+  "pst": 5.79,
+  "other_tax": null,
+  "tip": null,
+  "total": 92.66,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3637
+ },
+ {
+  "id": 71,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-09-11",
+  "receipt_number": "BE-46278",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 42.91,
+    "amount": 85.82
+   }
+  ],
+  "subtotal": 85.82,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 85.82,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3804
+ },
+ {
+  "id": 72,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-09-12",
+  "receipt_number": "TRX 6278142",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 38.78,
+    "unit_price": 1.358,
+    "amount": 52.66
+   }
+  ],
+  "subtotal": 50.15,
+  "gst": 2.51,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 52.66,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2930
+ },
+ {
+  "id": 73,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-09-01",
+  "receipt_number": "ACCT 4471-09",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3134
+ },
+ {
+  "id": 74,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-10-06",
+  "receipt_number": "PR-43691",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 27.32,
+    "amount": 27.32
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 33.18,
+    "amount": 33.18
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 9.52,
+    "amount": 9.52
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.83,
+    "amount": 8.3
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.98,
+    "amount": 10.98
+   }
+  ],
+  "subtotal": 89.3,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 89.3,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3448
+ },
+ {
+  "id": 75,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-10-15",
+  "receipt_number": "PR-50621",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 27.32,
+    "amount": 27.32
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 33.18,
+    "amount": 33.18
+   },
+   {
+    "description": "Lemons 3 lb bag",
+    "quantity": 1,
+    "unit_price": 9.52,
+    "amount": 9.52
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 10,
+    "unit_price": 0.83,
+    "amount": 8.3
+   },
+   {
+    "description": "Green peppers 5 lb",
+    "quantity": 1,
+    "unit_price": 10.98,
+    "amount": 10.98
+   }
+  ],
+  "subtotal": 89.3,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 89.3,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 2851
+ },
+ {
+  "id": 76,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-10-06",
+  "receipt_number": "RE-95815",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 7.8,
+    "unit_price": 14.72,
+    "amount": 114.82
+   },
+   {
+    "description": "Beef cubes (kg)",
+    "quantity": 6,
+    "unit_price": 12.27,
+    "amount": 73.62
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 10,
+    "unit_price": 7.78,
+    "amount": 77.8
+   }
+  ],
+  "subtotal": 266.24,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 266.24,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4062
+ },
+ {
+  "id": 77,
+  "status": "saved",
+  "vendor": "Northgate Restaurant Supply",
+  "vendor_address": "1420 Inkster Blvd, Winnipeg MB",
+  "receipt_date": "2026-10-09",
+  "receipt_number": "NO-51427",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "729318840 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Takeout containers 32 oz (150)",
+    "quantity": 1,
+    "unit_price": 47.27,
+    "amount": 47.27
+   },
+   {
+    "description": "Foil pans half size (100)",
+    "quantity": 1,
+    "unit_price": 36.05,
+    "amount": 36.05
+   }
+  ],
+  "subtotal": 83.32,
+  "gst": 4.17,
+  "pst": 5.83,
+  "other_tax": null,
+  "tip": null,
+  "total": 93.32,
+  "category": "Packaging and takeout",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3844
+ },
+ {
+  "id": 78,
+  "status": "saved",
+  "vendor": "Bean & Kettle Coffee Roasters",
+  "vendor_address": "91 Albert St, Winnipeg MB",
+  "receipt_date": "2026-10-07",
+  "receipt_number": "BE-87864",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "833901246 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "House espresso beans 5 lb",
+    "quantity": 2,
+    "unit_price": 43.27,
+    "amount": 86.54
+   }
+  ],
+  "subtotal": 86.54,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 86.54,
+  "category": "Drinks",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3547
+ },
+ {
+  "id": 79,
+  "status": "saved",
+  "vendor": "Westway Fuel",
+  "vendor_address": "2250 Portage Ave, Winnipeg MB",
+  "receipt_date": "2026-10-23",
+  "receipt_number": "TRX 3003874",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "866204718 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Regular gas (L)",
+    "quantity": 47.73,
+    "unit_price": 1.37,
+    "amount": 65.39
+   }
+  ],
+  "subtotal": 62.28,
+  "gst": 3.11,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 65.39,
+  "category": "Fuel and delivery",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4005
+ },
+ {
+  "id": 80,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-10-01",
+  "receipt_number": "ACCT 4471-10",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3366
+ },
+ {
+  "id": 81,
+  "status": "saved",
+  "vendor": "Ace Appliance Repair",
+  "vendor_address": "Winnipeg MB",
+  "receipt_date": "2026-10-21",
+  "receipt_number": "1043",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Cooler compressor repair",
+    "quantity": 1,
+    "unit_price": 180.0,
+    "amount": 180.0
+   }
+  ],
+  "subtotal": 180.0,
+  "gst": 9.0,
+  "pst": 12.6,
+  "other_tax": null,
+  "tip": null,
+  "total": 201.6,
+  "category": "Repairs and maintenance",
+  "notes": "Walk-in cooler",
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 4363
+ },
+ {
+  "id": 82,
+  "status": "saved",
+  "vendor": "Prairie Greens Wholesale",
+  "vendor_address": "55 Higgins Ave, Winnipeg MB",
+  "receipt_date": "2026-11-05",
+  "receipt_number": "PR-75701",
+  "payment_method": "debit",
+  "card_last4": "0921",
+  "supplier_gst_number": "781093355 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Yellow onions 50 lb",
+    "quantity": 1,
+    "unit_price": 27.91,
+    "amount": 27.91
+   },
+   {
+    "description": "Roma tomatoes case",
+    "quantity": 1,
+    "unit_price": 33.59,
+    "amount": 33.59
+   },
+   {
+    "description": "Cilantro bunch",
+    "quantity": 12,
+    "unit_price": 0.84,
+    "amount": 10.08
+   }
+  ],
+  "subtotal": 71.58,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 71.58,
+  "category": "Produce",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3995
+ },
+ {
+  "id": 83,
+  "status": "saved",
+  "vendor": "Red River Halal Meats",
+  "vendor_address": "702 Main St, Winnipeg MB",
+  "receipt_date": "2026-11-06",
+  "receipt_number": "RE-42974",
+  "payment_method": "cash",
+  "card_last4": null,
+  "supplier_gst_number": null,
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Lamb shoulder (kg)",
+    "quantity": 7.5,
+    "unit_price": 14.85,
+    "amount": 111.38
+   },
+   {
+    "description": "Chicken thighs (kg)",
+    "quantity": 10,
+    "unit_price": 7.84,
+    "amount": 78.4
+   }
+  ],
+  "subtotal": 189.78,
+  "gst": null,
+  "pst": null,
+  "other_tax": null,
+  "tip": null,
+  "total": 189.78,
+  "category": "Meat and seafood",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3396
+ },
+ {
+  "id": 84,
+  "status": "saved",
+  "vendor": "Prairie Fibre Internet",
+  "vendor_address": "PO Box 4410, Winnipeg MB",
+  "receipt_date": "2026-11-01",
+  "receipt_number": "ACCT 4471-11",
+  "payment_method": "credit",
+  "card_last4": "5532",
+  "supplier_gst_number": "790026114 RT0001",
+  "billed_to": null,
+  "line_items": [
+   {
+    "description": "Business internet and phone",
+    "quantity": 1,
+    "unit_price": 89.6,
+    "amount": 89.6
+   }
+  ],
+  "subtotal": 89.6,
+  "gst": 4.48,
+  "pst": 6.27,
+  "other_tax": null,
+  "tip": null,
+  "total": 100.35,
+  "category": "Software and phone",
+  "notes": null,
+  "confidence": "high",
+  "unreadable": [],
+  "ai_ms": 3197
+ }
+]

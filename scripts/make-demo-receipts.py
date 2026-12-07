@@ -15,21 +15,24 @@ def money(x): return f"{x:,.2f}"
 def lines(r):
     out = [("c", r["vendor"].upper(), "big")]
     for part in r["vendor_address"].split(", ", 1): out.append(("c", part, ""))
-    out.append(("c", "GST# 81234 5678 RT0001", "small"))
+    if r.get("supplier_gst_number"): out.append(("c", "GST# " + r["supplier_gst_number"], "small"))
+    if r.get("billed_to"): out.append(("l", "BILL TO: " + r["billed_to"].upper(), "small"))
     out.append(("rule",))
     y, m, d = r["receipt_date"].split("-")
     out.append(("lr", f"DATE {d}/{m}/{y}", f"#{r['receipt_number']}", ""))
     out.append(("rule",))
     for it in r["line_items"]:
         desc = it["description"]
-        if it["quantity"] and it["quantity"] != 1 and "@" not in desc and it["quantity"] == int(it["quantity"]):
-            out.append(("l", desc, ""))
-            out.append(("lr", f"  {int(it['quantity'])} x {money(it['unit_price'])}", money(it["amount"]), ""))
+        q = it["quantity"]
+        if q and q != 1:
+            qs = str(int(q)) if q == int(q) else f"{q:g}"
+            out.append(("l", desc[:34], ""))
+            out.append(("lr", f"  {qs} x {money(it['unit_price']) if it['unit_price'] >= 1 else it['unit_price']}", money(it["amount"]), ""))
         else:
             out.append(("lr", desc[:28], money(it["amount"]), ""))
     out.append(("rule",))
     out.append(("lr", "SUBTOTAL", money(r["subtotal"]), ""))
-    if r["vendor"].startswith("Westway"): out.append(("lr", "  GST INCLUDED", money(r["gst"]), ""))
+    if r["vendor"].startswith("Westway") and r["gst"]: out.append(("lr", "  GST INCLUDED", money(r["gst"]), ""))
     else:
         if r["gst"]: out.append(("lr", "GST 5%", money(r["gst"]), ""))
         if r["pst"]: out.append(("lr", "PST 7%", money(r["pst"]), ""))
@@ -89,12 +92,12 @@ def draw(r, seed):
     return bg
 
 def main():
-    data = json.loads((ROOT / "lib/demo/receipts.json").read_text())
+    data = json.loads((ROOT / "lib/demo/receipts.json").read_text()) + json.loads((ROOT / "lib/demo/history.json").read_text())
     out = ROOT / "public/demo-receipts"; out.mkdir(parents=True, exist_ok=True)
     for i, r in enumerate(data):
         img = draw(r, i + 7)
-        img.save(out / f"{r['id']}.jpg", quality=84, optimize=True, progressive=True)
-        print(r["id"], img.size)
+        img.save(out / f"{r['id']}.jpg", quality=78, optimize=True, progressive=True)
+    print(len(data), "photos")
 
 if __name__ == "__main__":
     sys.exit(main())

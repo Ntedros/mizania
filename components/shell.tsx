@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Camera, ListChecks, LayoutDashboard, Settings, LogOut } from "lucide-react";
+import { Camera, ChartColumn, ListChecks, LayoutDashboard, Settings, LogOut } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { logoutAction } from "@/lib/login-action";
 import { NavLink } from "./nav-link";
@@ -10,6 +10,7 @@ export function Shell({ base = "", demo = false, children }: { base?: string; de
     { href: base || "/", label: "Home", icon: LayoutDashboard, exact: true },
     { href: `${base}/scan`, label: "Scan", icon: Camera },
     { href: `${base}/receipts`, label: "Receipts", icon: ListChecks },
+    { href: `${base}/reports`, label: "Reports", icon: ChartColumn },
     ...(demo ? [] : [{ href: "/settings", label: "Settings", icon: Settings }]),
   ];
   return (

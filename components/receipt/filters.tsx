@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import { Button, ButtonLink, Input, Select } from "@/components/ui";
+import { PackageButton } from "./package-button";
 import type { ListFilter } from "@/lib/receipt/store";
 
 /** A plain GET form, so filters live in the URL and work without JavaScript. */
@@ -50,6 +51,7 @@ export function Filters({ action, f, categories, exportBase }: { action: string;
         <ButtonLink href={`${exportBase}?format=csv${qs ? `&${qs}` : ""}`} variant="secondary" size="sm" prefetch={false}>
           <Download className="h-4 w-4" aria-hidden /> CSV
         </ButtonLink>
+        <PackageButton exportBase={exportBase} query={qs} />
       </div>
     </div>
   );

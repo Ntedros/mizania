@@ -1,19 +1,22 @@
 import { describe, expect, it } from "vitest";
 import ExcelJS from "exceljs";
-import { checkReceipt } from "@/lib/receipt/checks";
+import { checkReceipt, itcStatus } from "@/lib/receipt/checks";
 import { parseRead } from "@/lib/receipt/extract";
-import { buildCsv, buildXlsx, safeCell } from "@/lib/receipt/export";
+import { buildCsv, buildXlsx, packageFileName, safeCell } from "@/lib/receipt/export";
+import { analyze, priceTracker } from "@/lib/receipt/analysis";
 import { sniffImage } from "@/lib/receipt/image";
 import { laplacianVariance } from "@/lib/receipt/compress";
 import { EMPTY, receiptFields, type ReceiptFields } from "@/lib/receipt/types";
 import { CATEGORIES } from "@/lib/receipt/categories";
-import { demoReceipts, demoSummary } from "@/lib/demo/data";
+import { applyRule, vendorKey, type VendorRule } from "@/lib/receipt/vendor-memory";
+import { demoList, demoReceipts, demoSummary } from "@/lib/demo/data";
 import { monthRange, shiftMonth } from "@/lib/period";
 import { signSession, verifySession, sameString } from "@/lib/session";
 
 const ok: ReceiptFields = {
   ...EMPTY,
   vendor: "Northgate Restaurant Supply",
+  supplier_gst_number: "729318840 RT0001",
   receipt_date: "2026-11-28",
   subtotal: 114.49,
   gst: 5.72,
@@ -65,6 +68,32 @@ describe("checks", () => {
   });
   it("tolerates a cent of rounding", () => {
     expect(checkReceipt({ ...ok, total: 128.23 }, ctx)).toEqual([]);
+  });
+});
+
+describe("CRA proof for claiming GST back", () => {
+  it("is fine under $100 without a GST number", () => {
+    expect(itcStatus({ ...ok, supplier_gst_number: null, gst: 4, total: 89.6, line_items: [] }).state).toBe("ok");
+  });
+  it("needs the supplier's GST number from $100", () => {
+    const s = itcStatus({ ...ok, supplier_gst_number: null });
+    expect(s.state).toBe("at_risk");
+    expect(s.field).toBe("supplier_gst_number");
+  });
+  it("needs your name, payment and items from $500", () => {
+    const big = { ...ok, subtotal: 600, gst: 30, pst: 42, total: 672, line_items: [] };
+    const s = itcStatus({ ...big, payment_method: null });
+    expect(s.state).toBe("at_risk");
+    expect(s.text).toContain("your business name, how it was paid, what you bought");
+    expect(itcStatus({ ...big, billed_to: "Sample Bistro", line_items: ok.line_items }).state).toBe("ok");
+  });
+  it("doesn't matter when no GST was charged", () => {
+    expect(itcStatus({ ...ok, gst: null, supplier_gst_number: null }).state).toBe("no_gst");
+  });
+  it("cleans up GST numbers", () => {
+    expect(receiptFields.parse({ ...EMPTY, supplier_gst_number: "729318840rt0001" }).supplier_gst_number).toBe("729318840 RT0001");
+    expect(receiptFields.parse({ ...EMPTY, supplier_gst_number: "72931 8840 RT 0001" }).supplier_gst_number).toBe("729318840 RT0001");
+    expect(receiptFields.safeParse({ ...EMPTY, supplier_gst_number: "12345" }).success).toBe(false);
   });
 });
 
@@ -123,10 +152,13 @@ describe("exports", () => {
     expect(wb.worksheets.map((w) => w.name)).toEqual(["Receipts", "Items", "Summary"]);
     const ws = wb.getWorksheet("Receipts")!;
     expect(ws.getCell("B2").value).toBe("Northgate Restaurant Supply");
-    expect(ws.getCell("L4").value).toMatchObject({ formula: "SUM(L2:L3)" });
+    expect(ws.getCell("C2").value).toBe("729318840 RT0001");
+    expect(ws.getCell("M4").value).toMatchObject({ formula: "SUM(M2:M3)" });
+    expect(ws.getCell("N2").value).toBe("Ready");
     expect(wb.getWorksheet("Items")!.rowCount).toBe(7);
     const sum = wb.getWorksheet("Summary")!;
-    expect(String((sum.getCell("C5").value as { formula: string }).formula)).toContain("SUMIFS(Receipts!$L$2:$L$3");
+    expect(String((sum.getCell("C5").value as { formula: string }).formula)).toContain("SUMIFS(Receipts!$M$2:$M$3");
+    expect(String((sum.getCell("F5").value as { formula: string }).formula)).toContain(`Receipts!$N$2:$N$3,"At risk"`);
   });
 });
 
@@ -155,14 +187,19 @@ describe("demo data", () => {
       if (r.line_items.length > 1) expect(items).toBe(r.subtotal);
     }
   });
-  it("has exactly one receipt the checks should catch", () => {
+  it("has two receipts the checks should catch: a misread total and a missing GST number", () => {
     const caught = demoReceipts.filter((r) => checkReceipt(r, ctx).some((c) => c.level !== "info"));
-    expect(caught.map((r) => r.id)).toEqual([101]);
+    expect(caught.map((r) => r.vendor).sort()).toEqual(["Ace Appliance Repair", "Clearwater Cleaning Supply"]);
+  });
+  it("has a year of history behind the featured receipts", () => {
+    const months = new Set(demoReceipts.map((r) => r.receipt_date!.slice(0, 7)));
+    expect(months.size).toBe(12);
+    expect(new Set(demoReceipts.map((r) => r.id)).size).toBe(demoReceipts.length);
   });
   it("sums the month", () => {
     const s = demoSummary("2026-11-01", "2026-11-30");
-    expect(s.receipts).toBe(6);
-    expect(s.gst).toBe(10.39);
+    expect(s.receipts).toBe(9);
+    expect(s.spent).toBeGreaterThan(900);
   });
 });
 
@@ -178,5 +215,64 @@ describe("helpers", () => {
     expect(await verifySession(t, Date.now() + 31 * 864e5)).toBe(false);
     expect(sameString("1234", "1234")).toBe(true);
     expect(sameString("1234", "1235")).toBe(false);
+  });
+});
+
+describe("vendor memory", () => {
+  const rule: VendorRule = { vendor_key: "prairie greens wholesale", vendor: "Prairie Greens Wholesale", category: "Produce", payment_method: "debit", card_last4: "0921", supplier_gst_number: "781093355 RT0001", uses: 4 };
+  it("matches the same vendor written differently", () => {
+    expect(vendorKey("PRAIRIE GREENS WHOLESALE LTD.")).toBe("prairie greens wholesale");
+    expect(vendorKey("Bean & Kettle Coffee Roasters Inc")).toBe(vendorKey("bean and kettle coffee roasters"));
+    expect(vendorKey("  ")).toBeNull();
+  });
+  it("uses the remembered category over the AI's guess, and fills blanks", () => {
+    const { fields, applied } = applyRule({ category: "Other", payment_method: null, card_last4: null, supplier_gst_number: null }, rule);
+    expect(fields).toEqual({ category: "Produce", payment_method: "debit", card_last4: "0921", supplier_gst_number: "781093355 RT0001" });
+    expect(applied).toEqual(["category", "supplier_gst_number", "payment_method", "card_last4"]);
+  });
+  it("never overwrites what's printed on the receipt", () => {
+    const { fields } = applyRule({ category: "Produce", payment_method: "credit", card_last4: "5532", supplier_gst_number: "111111111 RT0001" }, rule);
+    expect(fields.card_last4).toBe("5532");
+    expect(fields.supplier_gst_number).toBe("111111111 RT0001");
+  });
+  it("doesn't put a card number on a cash receipt", () => {
+    const { fields } = applyRule({ category: null, payment_method: "cash", card_last4: null, supplier_gst_number: null }, rule);
+    expect(fields.card_last4).toBeNull();
+  });
+});
+
+describe("reports", () => {
+  const a = analyze(demoList({ status: "saved" }), "2026-12");
+  it("covers twelve months ending at the chosen month", () => {
+    expect(a.months.map((m) => m.month)).toEqual(["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]);
+    expect(a.spent).toBe(Math.round(a.months.reduce((s, m) => s + m.spent, 0) * 100) / 100);
+  });
+  it("splits GST by quarter into ready and at risk", () => {
+    const q4 = a.byQuarter.find((q) => q.quarter === "2026 Q4")!;
+    expect(q4.gstAtRisk).toBe(9);
+    expect(q4.gstReady).toBe(Math.round((q4.gst - 9) * 100) / 100);
+    expect(a.atRisk.map((r) => r.vendor)).toEqual(["Ace Appliance Repair"]);
+  });
+  it("tracks rising item prices and what they cost", () => {
+    const onions = a.prices.items.find((t) => t.item === "Yellow onions 50 lb")!;
+    expect(onions.first).toBe(22);
+    expect(onions.last).toBe(28.5);
+    expect(onions.changePct).toBeCloseTo(29.55, 1);
+    expect(onions.extra).toBeGreaterThan(50);
+    expect(a.prices.extraTotal).toBeGreaterThan(onions.extra);
+  });
+  it("ignores items bought only once, or only within one month", () => {
+    const t = priceTracker([{ ...ok, id: 1, receipt_date: "2026-01-02" }, { ...ok, id: 2, receipt_date: "2026-01-20", line_items: [{ ...ok.line_items[0], unit_price: 60, amount: 60 }] }]);
+    expect(t.items).toEqual([]);
+  });
+});
+
+describe("accountant package", () => {
+  it("names files by date, vendor and number, safely", () => {
+    expect(packageFileName({ id: 7, receipt_date: "2026-03-18", vendor: "Kitchen Depot / Equipment: <Main>" }, "pdf")).toBe("2026-03-18 Kitchen Depot Equipment Main #7.pdf");
+    expect(packageFileName({ id: 8, receipt_date: null, vendor: null }, "jpg")).toBe("no-date Unknown vendor #8.jpg");
+  });
+  it("knows a PDF by its bytes", () => {
+    expect(sniffImage(new TextEncoder().encode("%PDF-1.7\n"))).toBe("application/pdf");
   });
 });

@@ -3,6 +3,9 @@ import { Card, PageHeader } from "@/components/ui";
 import { CATEGORIES } from "@/lib/receipt/categories";
 import { hasReader, MODEL } from "@/lib/receipt/extract";
 import { sql } from "@/lib/db";
+import { listRules } from "@/lib/receipt/store";
+import { forgetVendorAction } from "@/lib/receipt/actions";
+import { PAYMENT_LABEL } from "@/lib/receipt/types";
 
 export const metadata = { title: "Settings" };
 
@@ -14,7 +17,7 @@ async function counts() {
 }
 
 export default async function SettingsPage() {
-  const c = await counts();
+  const [c, rules] = await Promise.all([counts(), listRules()]);
   const rows: { name: string; state: "on" | "off" | "soon"; text: string }[] = [
     { name: "AI reader", state: hasReader() ? "on" : "off", text: hasReader() ? `Reading receipts with ${MODEL}.` : "Add ANTHROPIC_API_KEY in Vercel to turn it on. Until then, type receipts in by hand." },
     { name: "Excel and CSV downloads", state: "on", text: "From the Receipts page. Opens in Excel, Google Sheets or Numbers." },
@@ -47,6 +50,37 @@ export default async function SettingsPage() {
         <p className="mt-1 text-muted">
           {c.receipts} receipts and {c.photos} photos ({c.mb} MB). Photos are kept with each receipt. The CRA asks businesses to keep records for six years, so don&apos;t delete them early.
         </p>
+      </Card>
+      <Card className="text-sm">
+        <div className="p-5 pb-3">
+          <h2 className="font-semibold">Vendor memory</h2>
+          <p className="mt-1 text-muted">When you save a receipt, Mizania remembers the vendor&apos;s category, card and GST number, and fills them in next time. Save one with a different category and it learns the new one.</p>
+        </div>
+        {rules.length ? (
+          <ul className="divide-y divide-line border-t border-line">
+            {rules.map((r) => (
+              <li key={r.vendor_key} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium">{r.vendor}</p>
+                  <p className="text-xs text-muted">
+                    {[r.category ?? "No category", r.payment_method && PAYMENT_LABEL[r.payment_method] + (r.card_last4 ? ` ****${r.card_last4}` : ""), r.supplier_gst_number && `GST# ${r.supplier_gst_number}`].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                <span className="text-xs text-muted">
+                  {r.uses} receipt{r.uses === 1 ? "" : "s"}
+                </span>
+                <form action={forgetVendorAction}>
+                  <input type="hidden" name="key" value={r.vendor_key} />
+                  <button type="submit" className="rounded-lg px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50" aria-label={`Forget ${r.vendor}`}>
+                    Forget
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="border-t border-line px-5 py-4 text-muted">Nothing yet. Save a receipt and its vendor shows up here.</p>
+        )}
       </Card>
       <Card className="p-5 text-sm">
         <h2 className="font-semibold">Categories</h2>

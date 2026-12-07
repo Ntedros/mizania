@@ -11,5 +11,5 @@ export async function GET(req: Request) {
   const sp = Object.fromEntries(new URL(req.url).searchParams);
   const f = { ...readFilter(sp), status: "saved" as const };
   const rows = (await listReceipts(f, 20000)).sort((a, b) => (a.receipt_date ?? "").localeCompare(b.receipt_date ?? "") || a.id - b.id);
-  return fileResponse(rows, f, sp.format);
+  return fileResponse(rows, f, sp.format, (r) => `/api/receipts/${r.id}/image`);
 }

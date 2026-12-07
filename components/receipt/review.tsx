@@ -2,15 +2,16 @@
 import { useActionState, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Info, Loader2, Plus, RotateCw, Sparkles, Trash2, TriangleAlert, ZoomIn } from "lucide-react";
+import { AlertCircle, History, Info, Loader2, Plus, RotateCw, Sparkles, Trash2, TriangleAlert, ZoomIn } from "lucide-react";
 import { Badge, Button, Card, Field, Input, Select, Textarea } from "@/components/ui";
 import { cn, money, round2 } from "@/lib/utils";
-import { checkReceipt, GST_RATE, PST_RATE, type Check } from "@/lib/receipt/checks";
+import { checkReceipt, GST_RATE, itcStatus, PST_RATE, type Check } from "@/lib/receipt/checks";
 import { EMPTY, PAYMENT_LABEL, PAYMENT_METHODS, receiptFields, type AiRead, type ReceiptFields } from "@/lib/receipt/types";
+import { applyRule, MEMORY_LABEL, type MemoryField, type VendorRule } from "@/lib/receipt/vendor-memory";
 import { deleteReceiptAction, saveReceiptAction, type SaveState } from "@/lib/receipt/actions";
 
 type Draft = Record<Exclude<keyof ReceiptFields, "line_items">, string> & { line_items: { description: string; quantity: string; unit_price: string; amount: string }[] };
-const LABEL: Record<string, string> = { subtotal: "subtotal", gst: "GST", pst: "PST", other_tax: "other tax", tip: "tip", total: "total", card_last4: "card digits (4 numbers)", receipt_date: "date", line_items: "items (numbers only in qty and amounts)" };
+const LABEL: Record<string, string> = { subtotal: "subtotal", gst: "GST", pst: "PST", other_tax: "other tax", tip: "tip", total: "total", card_last4: "card digits (4 numbers)", supplier_gst_number: "supplier's GST # (like 123456789 RT0001)", receipt_date: "date", line_items: "items (numbers only in qty and amounts)" };
 type MoneyKey = "subtotal" | "gst" | "pst" | "other_tax" | "tip" | "total";
 
 const s = (v: unknown) => (v == null ? "" : String(v));
@@ -38,6 +39,8 @@ export type ReviewProps = {
   categories: readonly string[];
   demo?: boolean;
   canReread?: boolean;
+  fromMemory?: string[];
+  isPdf?: boolean;
 };
 
 export function Review(p: ReviewProps) {
@@ -47,15 +50,33 @@ export function Review(p: ReviewProps) {
   const [rereading, setRereading] = useState(false);
   const [rereadErr, setRereadErr] = useState<string | null>(null);
   const [demoNote, setDemoNote] = useState(false);
+  const [memory, setMemory] = useState<string[]>(p.fromMemory ?? []);
   // Which button was pressed. Set on click, before the form submits.
   const [intent, setIntent] = useState<"save" | "draft">("save");
   const parsed = useMemo(() => fromDraft(d), [d]);
   const checks: Check[] = useMemo(() => (parsed.success ? checkReceipt(parsed.data, { today: p.today, duplicateOf: p.duplicateOf }) : []), [parsed, p.today, p.duplicateOf]);
+  const itc = parsed.success ? itcStatus(parsed.data) : null;
   const flagged = new Set(checks.filter((c) => c.level !== "info").map((c) => c.field));
   const fe = state?.fieldErrors ?? {};
   const set = (k: keyof Draft) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setD((x) => ({ ...x, [k]: e.target.value }));
   const setItem = (i: number, k: keyof Draft["line_items"][number], v: string) => setD((x) => ({ ...x, line_items: x.line_items.map((it, j) => (j === i ? { ...it, [k]: v } : it)) }));
   const num = (k: MoneyKey) => (parsed.success ? parsed.data[k] : null);
+
+  /** Typed the vendor by hand? Fill blanks from what Mizania remembers about them. */
+  async function recall() {
+    if (p.demo || !d.vendor.trim()) return;
+    const res = await fetch(`/api/vendors/rule?name=${encodeURIComponent(d.vendor)}`).catch(() => null);
+    const rule = res?.ok ? ((await res.json()) as { rule: VendorRule | null }).rule : null;
+    if (!rule) return;
+    const blankCategory = !d.category;
+    const { fields, applied } = applyRule(
+      { category: d.category || null, payment_method: (d.payment_method || null) as ReceiptFields["payment_method"], card_last4: d.card_last4 || null, supplier_gst_number: d.supplier_gst_number || null },
+      blankCategory ? rule : { ...rule, category: null },
+    );
+    if (!applied.length) return;
+    setD((x) => ({ ...x, category: fields.category ?? "", payment_method: fields.payment_method ?? "", card_last4: fields.card_last4 ?? "", supplier_gst_number: fields.supplier_gst_number ?? "" }));
+    setMemory(applied);
+  }
 
   async function reread() {
     setRereading(true);
@@ -84,7 +105,15 @@ export function Review(p: ReviewProps) {
       {/* The photo stays in view while you check the numbers. */}
       <div className="lg:sticky lg:top-20 lg:self-start">
         <Card className="overflow-hidden">
-          {p.imageUrl ? (
+          {p.imageUrl && p.isPdf ? (
+            <a href={p.imageUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 bg-slate-50 p-6 hover:bg-slate-100">
+              <span className="grid h-16 w-12 shrink-0 place-items-center rounded-lg border border-line bg-white text-xs font-bold text-rose-700 shadow-sm">PDF</span>
+              <span className="text-sm">
+                <span className="block font-semibold text-ink">PDF invoice</span>
+                <span className="text-brand-700 underline-offset-4 hover:underline">Open it in a new tab to check the numbers</span>
+              </span>
+            </a>
+          ) : p.imageUrl ? (
             <a href={p.imageUrl} target="_blank" rel="noreferrer" className="group relative block bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.imageUrl} alt="Photo of the receipt" className="mx-auto max-h-[70vh] w-auto object-contain" />
@@ -106,6 +135,14 @@ export function Review(p: ReviewProps) {
               {p.ai.unreadable.length > 0 && <p className="text-muted">Couldn&apos;t read clearly: {p.ai.unreadable.join(", ")}.</p>}
               <p className="text-xs text-muted">Nothing counts until you save it. Check it against the photo.</p>
             </div>
+          )}
+          {memory.length > 0 && (
+            <p className="flex gap-2 border-t border-line px-4 py-3 text-sm text-slate-700">
+              <History className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+              <span>
+                Filled in from last time with this vendor: {memory.map((m) => MEMORY_LABEL[m as MemoryField] ?? m).join(", ")}.
+              </span>
+            </p>
           )}
           {p.canReread && p.imageUrl && (
             <div className="border-t border-line p-3">
@@ -135,7 +172,13 @@ export function Review(p: ReviewProps) {
           <h2 className="mb-4 font-semibold">Who and when</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Vendor" htmlFor="vendor" error={fe.vendor} className="sm:col-span-2">
-              <Input id="vendor" value={d.vendor} onChange={set("vendor")} className={cn(flagged.has("vendor") && "border-amber-400")} />
+              <Input id="vendor" value={d.vendor} onChange={set("vendor")} onBlur={recall} className={cn(flagged.has("vendor") && "border-amber-400")} />
+            </Field>
+            <Field label="Supplier's GST/HST #" htmlFor="supplier_gst_number" error={fe.supplier_gst_number} hint="Needed to claim GST back on $100 and up.">
+              <Input id="supplier_gst_number" value={d.supplier_gst_number} onChange={set("supplier_gst_number")} placeholder="123456789 RT0001" className={cn(flagged.has("supplier_gst_number") && "border-amber-400")} />
+            </Field>
+            <Field label="Billed to" htmlFor="billed_to" error={fe.billed_to} hint="Your business name, if the invoice shows one.">
+              <Input id="billed_to" value={d.billed_to} onChange={set("billed_to")} className={cn(flagged.has("billed_to") && "border-amber-400")} />
             </Field>
             <Field label="Date" htmlFor="receipt_date" error={fe.receipt_date}>
               <Input id="receipt_date" type="date" value={d.receipt_date} onChange={set("receipt_date")} max="2100-12-31" className={cn(flagged.has("receipt_date") && "border-amber-400")} />
@@ -160,7 +203,10 @@ export function Review(p: ReviewProps) {
         </Card>
 
         <Card className="p-5">
-          <h2 className="mb-4 font-semibold">Money</h2>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold">Money</h2>
+            {itc && itc.state !== "no_gst" && <Badge tone={itc.state === "ok" ? "green" : "amber"}>{itc.state === "ok" ? "GST can be claimed back" : "GST credit at risk"}</Badge>}
+          </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {(
               [

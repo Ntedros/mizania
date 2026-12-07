@@ -10,6 +10,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const img = await getImage(id);
   if (!img) return new Response("Not found", { status: 404 });
   return new Response(new Uint8Array(img.bytes), {
-    headers: { "Content-Type": img.mime, "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Disposition": `inline; filename="receipt-${id}"` },
+    headers: { "Content-Type": img.mime, "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Disposition": `inline; filename="receipt-${id}.${img.mime === "application/pdf" ? "pdf" : img.mime.split("/")[1]}"` },
   });
 }

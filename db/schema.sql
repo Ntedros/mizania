@@ -39,10 +39,14 @@ create index if not exists receipts_date on receipts (receipt_date desc);
 create index if not exists receipts_status on receipts (status);
 create index if not exists receipts_dupe on receipts (lower(vendor), receipt_date, total);
 
+-- What the CRA asks for before you claim GST back: the supplier's GST number ($100+) and your name ($500+).
+alter table receipts add column if not exists supplier_gst_number text check (supplier_gst_number is null or supplier_gst_number ~ '^[0-9]{9} RT[0-9]{4}$');
+alter table receipts add column if not exists billed_to text;
+
 -- The photo, kept as proof. The CRA asks businesses to keep records for six years.
 create table if not exists receipt_images (
   receipt_id int primary key references receipts(id) on delete cascade,
-  mime text not null check (mime in ('image/jpeg', 'image/png', 'image/webp')),
+  mime text not null,
   bytes bytea not null,
   width int,
   height int
@@ -63,3 +67,23 @@ begin
     execute format('alter table %I enable row level security', t);
   end loop;
 end $$;
+
+-- Vendor memory: what you chose last time for each vendor, filled in automatically next time.
+create table if not exists vendor_rules (
+  vendor_key text primary key,
+  vendor text not null,
+  category text,
+  payment_method text check (payment_method in ('cash', 'debit', 'credit', 'cheque', 'e-transfer', 'other')),
+  card_last4 text check (card_last4 is null or card_last4 ~ '^[0-9]{4}$'),
+  supplier_gst_number text check (supplier_gst_number is null or supplier_gst_number ~ '^[0-9]{9} RT[0-9]{4}$'),
+  uses int not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table vendor_rules enable row level security;
+-- Which fields on a receipt came from vendor memory rather than the AI, so the review screen can say so.
+alter table receipts add column if not exists from_memory text[] not null default '{}';
+
+-- PDF invoices are kept the same way as photos.
+alter table receipt_images drop constraint if exists receipt_images_mime_check;
+alter table receipt_images add constraint receipt_images_mime_check check (mime in ('image/jpeg', 'image/png', 'image/webp', 'application/pdf'));

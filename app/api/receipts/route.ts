@@ -16,10 +16,10 @@ export async function POST(req: Request) {
     if (form?.get("manual") === "1") return NextResponse.json({ id: await createReceipt(null) });
     return NextResponse.json({ error: "No photo was sent." }, { status: 400 });
   }
-  if (file.size > MAX_IMAGE_BYTES) return NextResponse.json({ error: "That photo is too big. Try again: the app shrinks it before sending." }, { status: 413 });
+  if (file.size > MAX_IMAGE_BYTES) return NextResponse.json({ error: "That file is over 4 MB. Photos are shrunk for you; for a big PDF, save a smaller copy first." }, { status: 413 });
   const bytes = Buffer.from(await file.arrayBuffer());
   const mime = sniffImage(bytes);
-  if (!mime) return NextResponse.json({ error: "That file isn't a photo. Use a JPEG, PNG or WebP." }, { status: 415 });
+  if (!mime) return NextResponse.json({ error: "That file isn't a photo or PDF. Use a JPEG, PNG, WebP or PDF." }, { status: 415 });
   const dim = (k: string) => {
     const n = Number(form?.get(k));
     return Number.isInteger(n) && n > 0 && n < 20000 ? n : null;

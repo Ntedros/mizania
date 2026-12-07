@@ -44,6 +44,8 @@ export default async function ReceiptPage({ params, searchParams }: { params: Pr
         today={today()}
         categories={CATEGORIES}
         canReread={hasReader()}
+        fromMemory={r.from_memory}
+        isPdf={r.image_mime === "application/pdf"}
       />
     </>
   );
