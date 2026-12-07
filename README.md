@@ -71,6 +71,8 @@ npm run dev
 
 Checks: `npm run check` runs lint, type checks and tests.
 
+On Vercel, every deploy runs `db/schema.sql` before building (the `vercel-build` script). The schema only adds what's missing, so it's safe to run again and again.
+
 The demo has a made-up year of receipts. `scripts/make-demo-history.py` writes the history, and `scripts/make-demo-receipts.py` draws a photo for every receipt from the same data, so the pictures always match the numbers.
 
 ## What's next
