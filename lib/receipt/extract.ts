@@ -53,7 +53,7 @@ const TOOL: Anthropic.Tool = {
 };
 
 const PROMPT = `This is a receipt or invoice (a photo or a PDF) for a small restaurant in Winnipeg, Manitoba.
-Read it and call record_receipt. Rules:
+Read it, then answer by calling the record_receipt tool exactly once. Rules:
 - Copy what is printed. Don't guess. Use null for anything you can't see, and list it in "unreadable".
 - Money as plain numbers (12.5, not "$12.50"). Discounts as negative line items.
 - Taxes: GST is 5%, PST (also called RST) is 7%. Keep them apart. Don't count tax inside line items.
@@ -75,9 +75,10 @@ export async function readReceipt(image: { base64: string; mime: FileMime }): Pr
   try {
     msg = await client.messages.create({
       model: MODEL,
-      max_tokens: 4000,
+      max_tokens: 8000,
       tools: [TOOL],
-      tool_choice: { type: "tool", name: TOOL.name },
+      // Newer models don't allow forcing a tool, so the prompt asks for it and the answer is checked below.
+      tool_choice: { type: "auto" },
       messages: [
         {
           role: "user",
@@ -93,9 +94,14 @@ export async function readReceipt(image: { base64: string; mime: FileMime }): Pr
   } catch (e) {
     throw new ReadError(explainAiError(e));
   }
-  const block = msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
-  if (!block) throw new ReadError("The AI reader didn't return any fields.");
-  return { read: parseRead(block.input), ms: Date.now() - started, model: msg.model };
+  const block = msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use" && b.name === TOOL.name);
+  const text = msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n");
+  const input = block?.input ?? jsonFromText(text);
+  if (!input) {
+    console.error(`[ai-reader] no fields returned (stop: ${msg.stop_reason}): ${text.slice(0, 200)}`);
+    throw new ReadError("The AI reader didn't return any fields. Try again, or type it in by hand.");
+  }
+  return { read: parseRead(input), ms: Date.now() - started, model: msg.model };
 }
 
 /** Validates the model's answer. Bad line items are dropped rather than failing the whole receipt. */
@@ -132,7 +138,7 @@ export function explainAiError(e: unknown): string {
   if (status === 401) return "The AI key was refused. Check ANTHROPIC_API_KEY in Vercel: it may be mistyped or deleted.";
   if (status === 403) return "This AI key isn't allowed to do this. Check the key's permissions in the Claude platform console.";
   if (d.includes("credit balance") || d.includes("billing")) return "Your Anthropic account is out of credit. Add credit under Billing at platform.claude.com, then try again.";
-  if (status === 404 || d.includes("model")) return `The AI model "${MODEL}" isn't available on this key. Set RECEIPT_MODEL in Vercel to a model your account can use.`;
+  if (status === 404 || (d.includes("model") && /not found|does not exist|not available|no access/.test(d))) return `The AI model "${MODEL}" isn't available on this key. Set RECEIPT_MODEL in Vercel to a model your account can use.`;
   if (status === 429) return "Too many receipts at once, or the account's rate limit was hit. Wait a minute and try again.";
   if (status === 413) return "That photo or PDF is too large for the AI. Try a smaller one.";
   if (status === 400) return `The AI couldn't read this file: ${detail.slice(0, 160)}`;
@@ -151,5 +157,19 @@ export async function checkReader(): Promise<{ ok: true; model: string; ms: numb
     return { ok: true, model: msg.model, ms: Date.now() - started };
   } catch (e) {
     return { ok: false, error: explainAiError(e) };
+  }
+}
+
+/** If the model answered in plain text instead of the tool, pull out the first JSON object it wrote. */
+export function jsonFromText(text: string): unknown {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const body = fenced ? fenced[1] : text;
+  const start = body.indexOf("{");
+  const end = body.lastIndexOf("}");
+  if (start < 0 || end <= start) return null;
+  try {
+    return JSON.parse(body.slice(start, end + 1));
+  } catch {
+    return null;
   }
 }

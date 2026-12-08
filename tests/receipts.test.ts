@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import ExcelJS from "exceljs";
 import { checkReceipt, itcStatus } from "@/lib/receipt/checks";
-import { parseRead } from "@/lib/receipt/extract";
+import { jsonFromText, parseRead } from "@/lib/receipt/extract";
 import { buildCsv, buildXlsx, packageFileName, safeCell } from "@/lib/receipt/export";
 import { analyze, priceTracker } from "@/lib/receipt/analysis";
 import { sniffImage } from "@/lib/receipt/image";
@@ -114,6 +114,11 @@ describe("reading the AI's answer", () => {
     expect(r.receipt_date).toBeNull();
     expect(r.payment_method).toBeNull();
     expect(r.unreadable).toEqual(expect.arrayContaining(["receipt date", "payment method"]));
+  });
+  it("falls back to JSON written as text", () => {
+    expect(jsonFromText('Here you go:\n```json\n{"vendor":"A","total":5}\n```')).toEqual({ vendor: "A", total: 5 });
+    expect(jsonFromText('{"vendor":"B"}')).toEqual({ vendor: "B" });
+    expect(jsonFromText("I can't read this.")).toBeNull();
   });
   it("handles an empty answer", () => {
     const r = parseRead({});
