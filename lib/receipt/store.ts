@@ -91,6 +91,11 @@ export async function saveFields(id: number, f: ReceiptFields, done: boolean) {
   return Boolean(r);
 }
 
+/** The review queue: receipts still waiting, oldest scan first. */
+export async function reviewQueue(excludeId?: number) {
+  return sql<{ id: number }[]>`select id from receipts where status in ('review', 'failed') and id <> ${excludeId ?? 0} order by created_at, id`;
+}
+
 export async function deleteReceipt(id: number) {
   await sql`delete from receipts where id = ${id}`;
 }

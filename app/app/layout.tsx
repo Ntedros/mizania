@@ -5,5 +5,5 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   await requireSignedIn();
-  return <Shell>{children}</Shell>;
+  return <Shell base="/app">{children}</Shell>;
 }

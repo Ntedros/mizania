@@ -87,7 +87,7 @@ export function InstallHint() {
           </>
         )}
       </div>
-      <button type="button" onClick={close} aria-label="Close" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-ink">
+      <button type="button" onClick={close} aria-label="Close" className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-ink">
         <X className="h-4 w-4" aria-hidden />
       </button>
     </div>

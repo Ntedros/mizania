@@ -8,8 +8,8 @@ export function Filters({ action, f, categories, exportBase }: { action: string;
   const qs = new URLSearchParams(Object.entries({ from: f.from, to: f.to, category: f.category, q: f.q }).filter((e): e is [string, string] => Boolean(e[1]))).toString();
   return (
     <div className="mb-5 space-y-3">
-      <form action={action} className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_auto_auto_auto_auto_auto]">
-        <label className="col-span-2 sm:col-span-1">
+      <form action={action} className="grid grid-cols-2 gap-2 xl:grid-cols-[1fr_auto_auto_auto_auto_auto]">
+        <label className="col-span-2 xl:col-span-1">
           <span className="sr-only">Search vendor, notes or receipt number</span>
           <Input name="q" defaultValue={f.q} placeholder="Search vendor, notes, receipt #" />
         </label>

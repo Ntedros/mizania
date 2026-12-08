@@ -13,8 +13,9 @@ const variants: Record<Variant, string> = {
   accent: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
 };
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3 text-[13px] gap-1.5",
-  md: "h-10 px-4 text-sm gap-2",
+  // On touch screens every target grows to at least 44px; mouse users keep the compact size.
+  sm: "h-8 pointer-coarse:h-11 px-3 text-[13px] gap-1.5",
+  md: "h-10 pointer-coarse:h-11 px-4 text-sm gap-2",
   lg: "h-12 px-5 text-[15px] gap-2",
   xl: "h-16 px-7 text-lg gap-3 rounded-2xl",
 };
@@ -55,10 +56,10 @@ export function Field({ label, hint, error, htmlFor, children, className }: { la
 const input = "w-full rounded-xl border border-line bg-white px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-ink focus:ring-4 focus:ring-slate-200 disabled:bg-slate-50";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(input, "h-10", className)} {...props} />;
+  return <input className={cn(input, "h-10 pointer-coarse:h-11", className)} {...props} />;
 }
 export function Select({ className, ...props }: ComponentProps<"select">) {
-  return <select className={cn(input, "h-10 pr-8", className)} {...props} />;
+  return <select className={cn(input, "h-10 pointer-coarse:h-11 pr-8", className)} {...props} />;
 }
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
   return <textarea className={cn(input, "py-2", className)} {...props} />;

@@ -44,7 +44,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <h2 className="text-2xl font-semibold tracking-[-0.02em]">Sign in</h2>
           <p className="mt-1 text-sm text-muted">Enter your PIN to open your books.</p>
           <div className="mt-6">
-            <LoginForm next={next ?? "/"} />
+            <LoginForm next={next ?? "/app"} />
           </div>
           <Link href="/demo" className="group mt-8 flex items-center justify-between rounded-2xl border border-line bg-white p-4 text-sm shadow-card transition hover:border-slate-300">
             <span>

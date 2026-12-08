@@ -4,13 +4,13 @@ Snap a receipt. Mizania reads it, checks the math and the taxes, and keeps your 
 
 Built for Himan's Kitchen, a restaurant in Winnipeg, so the defaults are Manitoba ones: GST at 5%, PST at 7%, and restaurant categories like produce, meat and packaging.
 
-**Live demo:** [mizania-ivory.vercel.app/demo](https://mizania-ivory.vercel.app/demo). It uses a made-up year of receipts and saves nothing.
+**Website:** [mizania-ivory.vercel.app](https://mizania-ivory.vercel.app) · **Live demo:** [mizania-ivory.vercel.app/demo](https://mizania-ivory.vercel.app/demo). It uses a made-up year of receipts and saves nothing.
 
 ![Review screen: the photo on the left, the fields the AI read on the right, and a warning that the total doesn't add up](docs/review.png)
 
 ## What it does
 
-1. **Scan.** Take a photo, pick several, or upload a PDF invoice. The phone shrinks each one before upload (about 300 KB instead of 4 MB) and warns you if it looks blurry.
+1. **Scan.** Take a photo, snap several in a row, or upload a PDF invoice. Then walk the review queue with **Save and next**. The phone shrinks each one before upload (about 300 KB instead of 4 MB) and warns you if it looks blurry.
 2. **Read.** An AI vision model reads the vendor, date, items, subtotal, GST, PST, tip, total, payment method and the card's last 4 digits. It answers in a fixed format, so every field can be checked.
 3. **Check.** Plain rules look for what people miss:
    - Subtotal + taxes + tip doesn't equal the total
@@ -31,6 +31,10 @@ The photo is kept with each receipt. The CRA asks businesses to keep records for
 ![Home: what's waiting for review, this month's spending, GST to claim back, and spending by category](docs/home.png)
 
 ![Reports: monthly spending, GST by quarter, and the item price tracker](docs/reports.png)
+
+## Layout
+
+A public landing page at `/`, the app at `/app`. Phones get a bottom tab bar where thumbs reach; from 768px a sticky sidebar takes over, in a page shell whose main track is `minmax(0, 1fr)` so wide tables scroll in their own box. Card grids use `auto-fit` with a 280px minimum instead of fixed breakpoints, section spacing grows with the screen through `clamp()`, and every control is at least 44px tall on touch screens.
 
 ## How it's built
 

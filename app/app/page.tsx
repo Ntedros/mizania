@@ -9,5 +9,5 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
   const month = isMonth(sp.month) && sp.month <= thisMonth ? sp.month : thisMonth;
   const { from, to } = monthRange(month);
   const [summary, review, failed, saved] = await Promise.all([monthSummary(from, to), listReceipts({ status: "review" }, 20), listReceipts({ status: "failed" }, 20), listReceipts({ status: "saved", from, to }, 8)]);
-  return <Overview base="" month={month} thisMonth={thisMonth} summary={summary} toReview={[...failed, ...review]} recent={saved} />;
+  return <Overview base="/app" month={month} thisMonth={thisMonth} summary={summary} toReview={[...failed, ...review]} recent={saved} />;
 }

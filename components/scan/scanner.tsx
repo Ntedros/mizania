@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Camera, CheckCircle2, ImageUp, Keyboard, Loader2, TriangleAlert, XCircle } from "lucide-react";
@@ -15,17 +15,39 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
   const files = useRef<HTMLInputElement>(null);
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
+  // "Several in a row": stay on this page after each photo, so you can snap the next one right away.
+  const [batch, setBatch] = useState(false);
+  useEffect(() => {
+    try {
+      setBatch(localStorage.getItem("mizania-batch") === "1");
+    } catch {}
+  }, []);
+  const toggleBatch = () =>
+    setBatch((b) => {
+      try {
+        localStorage.setItem("mizania-batch", b ? "0" : "1");
+      } catch {}
+      return !b;
+    });
+  // Uploads run one after another in the background, so the camera is free for the next photo.
+  const chain = useRef<Promise<void>>(Promise.resolve());
+  const pending = useRef(0);
   const patch = (key: string, p: Partial<Item>) => setItems((xs) => xs.map((x) => (x.key === key ? { ...x, ...p } : x)));
 
-  async function run(list: FileList | null) {
+  function run(list: FileList | null) {
     if (!list?.length) return;
     const picked = Array.from(list).slice(0, 20);
-    const batch: Item[] = picked.map((f, i) => ({ key: `${Date.now()}-${i}`, name: f.name || "Photo", state: "preparing" }));
-    setItems((xs) => [...batch, ...xs]);
-    setBusy(true);
+    const added: Item[] = picked.map((f, i) => ({ key: `${Date.now()}-${i}`, name: f.name || "Photo", state: "preparing" }));
+    setItems((xs) => [...added, ...xs]);
+    pending.current += picked.length;
+    const stayHere = batch || picked.length > 1;
+    chain.current = chain.current.then(() => upload(picked, added, stayHere));
+  }
+
+  async function upload(picked: File[], added: Item[], stayHere: boolean) {
     let lastId: number | undefined;
     for (let i = 0; i < picked.length; i++) {
-      const key = batch[i].key;
+      const key = added[i].key;
       try {
         const f = picked[i];
         const fd = new FormData();
@@ -50,10 +72,12 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
         patch(key, { state: "failed", error: e instanceof Error ? e.message : "Something went wrong." });
       }
     }
-    setBusy(false);
-    if (picked.length === 1 && lastId) router.push(`/receipts/${lastId}`);
-    else router.refresh();
+    pending.current -= picked.length;
+    if (!stayHere && lastId && pending.current === 0) router.push(`/app/receipts/${lastId}`);
   }
+
+  const ready = items.filter((i) => i.id).map((i) => i.id!);
+  const working = items.some((i) => i.state === "preparing" || i.state === "reading");
 
   async function manual() {
     setBusy(true);
@@ -61,7 +85,7 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
     fd.set("manual", "1");
     const res = await fetch("/api/receipts", { method: "POST", body: fd });
     const body = (await res.json().catch(() => ({}))) as { id?: number };
-    if (body.id) router.push(`/receipts/${body.id}`);
+    if (body.id) router.push(`/app/receipts/${body.id}`);
     else setBusy(false);
   }
 
@@ -69,13 +93,22 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
     <div className="space-y-6">
       {!aiReady && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          The AI reader isn&apos;t set up yet, so photos are saved but not read. You can still type each one in. See <Link href="/settings" className="font-semibold underline">Settings</Link>.
+          The AI reader isn&apos;t set up yet, so photos are saved but not read. You can still type each one in. See <Link href="/app/settings" className="font-semibold underline">Settings</Link>.
         </p>
       )}
+      <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-4 py-3 shadow-card">
+        <div className="text-sm">
+          <p className="font-semibold">Several in a row</p>
+          <p className="text-muted">Stay on the camera after each photo, then review them all.</p>
+        </div>
+        <button type="button" role="switch" aria-checked={batch} aria-label="Scan several in a row" onClick={toggleBatch} className="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-slate-200 transition aria-checked:bg-ink">
+          <span className={`inline-block h-6 w-6 rounded-full bg-white shadow transition ${batch ? "translate-x-7" : "translate-x-1"}`} />
+        </button>
+      </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <button type="button" disabled={busy} onClick={() => camera.current?.click()} className={buttonClass("primary", "xl", "h-28 w-full flex-col gap-1.5 text-lg")}>
           <Camera className="h-7 w-7" aria-hidden />
-          Take a photo
+          {batch && items.length ? "Take the next photo" : "Take a photo"}
         </button>
         <button type="button" disabled={busy} onClick={() => files.current?.click()} className={buttonClass("secondary", "xl", "h-28 w-full flex-col gap-1.5 text-lg")}>
           <ImageUp className="h-7 w-7 text-brand-700" aria-hidden />
@@ -92,6 +125,17 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
         </button>
       </div>
 
+      {ready.length > 0 && (batch || ready.length > 1) && (
+        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-white shadow-pop md:bottom-4">
+          <p className="text-sm">
+            <span className="font-semibold">{ready.length} ready to review</span>
+            {working && <span className="text-slate-400"> · still reading more</span>}
+          </p>
+          <Link href={`/app/receipts/${ready[ready.length - 1]}`} className="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-ink hover:bg-slate-100">
+            Review them
+          </Link>
+        </div>
+      )}
       {items.length > 0 && (
         <ul className="space-y-2" aria-live="polite">
           {items.map((it) => (
@@ -119,7 +163,7 @@ export function Scanner({ aiReady }: { aiReady: boolean }) {
                 )}
               </div>
               {it.id && (
-                <Link href={`/receipts/${it.id}`} className={buttonClass("secondary", "sm")}>
+                <Link href={`/app/receipts/${it.id}`} className={buttonClass("secondary", "sm")}>
                   Review
                 </Link>
               )}

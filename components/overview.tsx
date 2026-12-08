@@ -23,15 +23,15 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
             {monthLabel(month)}
           </h2>
           <div className="ml-auto flex gap-1">
-            <Link href={`${home}?month=${shiftMonth(month, -1)}`} aria-label="Previous month" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
+            <Link href={`${home}?month=${shiftMonth(month, -1)}`} aria-label="Previous month" className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </Link>
             {month < thisMonth ? (
-              <Link href={`${home}?month=${shiftMonth(month, 1)}`} aria-label="Next month" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
+              <Link href={`${home}?month=${shiftMonth(month, 1)}`} aria-label="Next month" className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
                 <ChevronRight className="h-4 w-4" aria-hidden />
               </Link>
             ) : (
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-white/5 text-white/25" aria-hidden>
+              <span className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full bg-white/5 text-white/25" aria-hidden>
                 <ChevronRight className="h-4 w-4" />
               </span>
             )}
@@ -57,7 +57,8 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
           </div>
         </dl>
 
-        <div className="relative mt-5 flex gap-2">
+        {/* On phones these are the quickest way in; from 768px the sidebar already has them. */}
+        <div className="relative mt-5 flex gap-2 md:hidden">
           <Link href={`${base}/scan`} className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 sm:flex-none text-sm font-semibold text-ink hover:bg-slate-100">
             <Camera className="h-4 w-4" aria-hidden /> <span>
               Scan<span className="hidden sm:inline"> a receipt</span>
@@ -85,7 +86,7 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
       )}
 
       <section aria-label="This month in detail">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <Card className="p-5">
             <h3 className="mb-4 text-sm font-semibold">Where it went</h3>
             {summary.byCategory.length ? (
@@ -113,7 +114,7 @@ export function Overview({ base, month, thisMonth, summary, toReview, recent }: 
                 See all
               </Link>
             </div>
-            <ReceiptTable rows={recent} hrefBase={`${base}/receipts`} empty="Nothing saved this month yet." />
+            <ReceiptTable compact rows={recent} hrefBase={`${base}/receipts`} empty="Nothing saved this month yet." />
           </div>
         </div>
       </section>

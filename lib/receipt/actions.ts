@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireSignedIn } from "@/lib/auth";
 import { receiptFields } from "./types";
-import { deleteReceipt, deleteRule, saveFields } from "./store";
+import { deleteReceipt, deleteRule, reviewQueue, saveFields } from "./store";
 
 export type SaveState = { error?: string; fieldErrors?: Record<string, string> } | null;
 
@@ -28,22 +28,25 @@ export async function saveReceiptAction(_prev: SaveState, form: FormData): Promi
   if (done && (!parsed.data.vendor || !parsed.data.receipt_date || parsed.data.total == null))
     return { error: "Add the vendor, date and total before saving. Or keep it as a draft.", fieldErrors: { ...(!parsed.data.vendor && { vendor: "Required" }), ...(!parsed.data.receipt_date && { receipt_date: "Required" }), ...(parsed.data.total == null && { total: "Required" }) } };
   if (!(await saveFields(id, parsed.data, done))) return { error: "This receipt no longer exists." };
-  revalidatePath("/");
-  revalidatePath("/receipts");
-  redirect(done ? `/receipts?saved=${id}` : `/receipts/${id}?draft=1`);
+  revalidatePath("/app");
+  revalidatePath("/app/receipts");
+  if (!done) redirect(`/app/receipts/${id}?draft=1`);
+  // Save and next: walk straight through everything waiting, then land on the list.
+  const queue = await reviewQueue(id);
+  redirect(queue.length ? `/app/receipts/${queue[0].id}?saved=${id}&left=${queue.length}` : `/app/receipts?saved=${id}`);
 }
 
 export async function forgetVendorAction(form: FormData) {
   await requireSignedIn();
   const key = String(form.get("key") ?? "");
   if (key) await deleteRule(key);
-  revalidatePath("/settings");
+  revalidatePath("/app/settings");
 }
 
 export async function deleteReceiptAction(form: FormData) {
   await requireSignedIn();
   const id = Number(form.get("id"));
   if (Number.isInteger(id)) await deleteReceipt(id);
-  revalidatePath("/");
-  redirect("/receipts?deleted=1");
+  revalidatePath("/app");
+  redirect("/app/receipts?deleted=1");
 }

@@ -40,6 +40,8 @@ export type ReviewProps = {
   canReread?: boolean;
   fromMemory?: string[];
   isPdf?: boolean;
+  /** Other receipts waiting for review. When there are some, Save moves on to the next one. */
+  waiting?: number;
 };
 
 export function Review(p: ReviewProps) {
@@ -102,7 +104,7 @@ export function Review(p: ReviewProps) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       {/* The photo stays in view while you check the numbers. */}
-      <div className="lg:sticky lg:top-20 lg:self-start">
+      <div className="lg:sticky lg:top-6 lg:self-start">
         <Card className="overflow-hidden">
           {p.imageUrl && p.isPdf ? (
             <a href={p.imageUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 bg-slate-50 p-6 hover:bg-slate-100">
@@ -250,19 +252,19 @@ export function Review(p: ReviewProps) {
                   {d.line_items.map((it, i) => (
                     <tr key={i}>
                       <td className="py-1 pr-2">
-                        <Input aria-label={`Item ${i + 1} description`} value={it.description} onChange={(e) => setItem(i, "description", e.target.value)} className="h-9" />
+                        <Input aria-label={`Item ${i + 1} description`} value={it.description} onChange={(e) => setItem(i, "description", e.target.value)} className="h-9 pointer-coarse:h-11" />
                       </td>
                       <td className="py-1 pr-2">
-                        <Input aria-label={`Item ${i + 1} quantity`} value={it.quantity} onChange={(e) => setItem(i, "quantity", e.target.value)} inputMode="decimal" className="h-9 tabular" />
+                        <Input aria-label={`Item ${i + 1} quantity`} value={it.quantity} onChange={(e) => setItem(i, "quantity", e.target.value)} inputMode="decimal" className="h-9 pointer-coarse:h-11 tabular" />
                       </td>
                       <td className="py-1 pr-2">
-                        <Input aria-label={`Item ${i + 1} price each`} value={it.unit_price} onChange={(e) => setItem(i, "unit_price", e.target.value)} inputMode="decimal" className="h-9 tabular" />
+                        <Input aria-label={`Item ${i + 1} price each`} value={it.unit_price} onChange={(e) => setItem(i, "unit_price", e.target.value)} inputMode="decimal" className="h-9 pointer-coarse:h-11 tabular" />
                       </td>
                       <td className="py-1 pr-2">
-                        <Input aria-label={`Item ${i + 1} amount`} value={it.amount} onChange={(e) => setItem(i, "amount", e.target.value)} inputMode="decimal" className="h-9 tabular" />
+                        <Input aria-label={`Item ${i + 1} amount`} value={it.amount} onChange={(e) => setItem(i, "amount", e.target.value)} inputMode="decimal" className="h-9 pointer-coarse:h-11 tabular" />
                       </td>
                       <td className="py-1">
-                        <button type="button" aria-label={`Remove item ${i + 1}`} onClick={() => setD((x) => ({ ...x, line_items: x.line_items.filter((_, j) => j !== i) }))} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-700">
+                        <button type="button" aria-label={`Remove item ${i + 1}`} onClick={() => setD((x) => ({ ...x, line_items: x.line_items.filter((_, j) => j !== i) }))} className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-700">
                           <Trash2 className="h-4 w-4" aria-hidden />
                         </button>
                       </td>
@@ -310,9 +312,9 @@ export function Review(p: ReviewProps) {
             This is the demo, so nothing is saved. In the real app, this receipt would go to your list and your spreadsheet.
           </p>
         )}
-        <div className="sticky bottom-16 z-20 -mx-4 flex flex-wrap items-center gap-2 border-t border-line bg-canvas/95 px-4 py-3 backdrop-blur sm:bottom-0 sm:mx-0 sm:rounded-2xl sm:border sm:bg-white sm:shadow-card">
+        <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex flex-wrap items-center gap-2 border-t border-line bg-canvas/95 px-4 py-3 backdrop-blur md:bottom-4 md:mx-0 md:rounded-2xl md:border md:bg-white/95 md:shadow-pop">
           <Button type="submit" onClick={() => flushSync(() => setIntent("save"))} size="lg" disabled={pending || !parsed.success}>
-            {pending ? "Saving…" : p.status === "saved" ? "Save changes" : "Save receipt"}
+            {pending ? "Saving…" : p.status === "saved" ? "Save changes" : p.waiting ? `Save and next (${p.waiting})` : "Save receipt"}
           </Button>
           {p.status !== "saved" && (
             <Button type="submit" onClick={() => flushSync(() => setIntent("draft"))} variant="secondary" size="lg" disabled={pending || !parsed.success}>

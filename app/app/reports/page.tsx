@@ -9,5 +9,5 @@ export const metadata = { title: "Reports" };
 export default async function ReportsPage() {
   const end = today().slice(0, 7);
   const rows = await listReceipts({ status: "saved", from: monthRange(shiftMonth(end, -11)).from }, 20000);
-  return <Reports a={analyze(rows, end)} base="" />;
+  return <Reports a={analyze(rows, end)} base="/app" />;
 }

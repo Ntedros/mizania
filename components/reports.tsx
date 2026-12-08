@@ -205,7 +205,7 @@ export function Reports({ a, base }: { a: Analysis; base: string }) {
         {a.prices.items.length ? (
           <>
             {/* Phone: one line per item, the price change in words. */}
-            <ul className="mt-3 divide-y divide-line sm:hidden">
+            <ul className="mt-3 divide-y divide-line lg:hidden">
               {a.prices.items.slice(0, 12).map((t) => (
                 <li
                   key={`${t.vendor}|${t.item}`}
@@ -227,7 +227,7 @@ export function Reports({ a, base }: { a: Analysis; base: string }) {
               ))}
             </ul>
             <div
-              className="mt-3 hidden overflow-x-auto sm:block"
+              className="mt-3 hidden overflow-x-auto lg:block"
               tabIndex={0}
               role="region"
               aria-label="Item prices"

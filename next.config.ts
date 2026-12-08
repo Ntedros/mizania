@@ -14,7 +14,15 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   serverExternalPackages: ["exceljs"],
+  // The app moved under /app when the landing page took "/". Old bookmarks and home-screen icons still land right.
+  async redirects() {
+    return ["scan", "receipts", "reports", "settings"].flatMap((p) => [
+      { source: `/${p}`, destination: `/app/${p}`, permanent: true },
+      { source: `/${p}/:path*`, destination: `/app/${p}/:path*`, permanent: true },
+    ]);
+  },
   async headers() {
     return [
       // The browser should always check for a new service worker.

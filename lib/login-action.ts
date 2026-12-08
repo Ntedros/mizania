@@ -8,7 +8,7 @@ const tries = new Map<string, { n: number; until: number }>();
 
 export async function loginAction(_prev: { error?: string } | null, form: FormData) {
   const pin = String(form.get("pin") ?? "").trim();
-  const next = String(form.get("next") ?? "/");
+  const next = String(form.get("next") ?? "/app");
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   const t = tries.get(ip);
   if (t && t.n >= 5 && t.until > Date.now()) return { error: "Too many tries. Wait 5 minutes and try again." };
@@ -29,7 +29,7 @@ export async function loginAction(_prev: { error?: string } | null, form: FormDa
     path: "/",
     maxAge: SESSION_DAYS * 86400,
   });
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/");
+  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/app");
 }
 
 export async function logoutAction() {
