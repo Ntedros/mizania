@@ -2,7 +2,7 @@ import { CheckCircle2, CircleDashed, XCircle } from "lucide-react";
 import { Card, PageHeader } from "@/components/ui";
 import { CATEGORIES } from "@/lib/receipt/categories";
 import { AiCheck } from "@/components/ai-check";
-import { hasReader, MODEL } from "@/lib/receipt/extract";
+import { hasReader } from "@/lib/receipt/extract";
 import { sql } from "@/lib/db";
 import { listRules } from "@/lib/receipt/store";
 import { forgetVendorAction } from "@/lib/receipt/actions";
@@ -20,7 +20,7 @@ async function counts() {
 export default async function SettingsPage() {
   const [c, rules] = await Promise.all([counts(), listRules()]);
   const rows: { name: string; state: "on" | "off" | "soon"; text: string }[] = [
-    { name: "AI reader", state: hasReader() ? "on" : "off", text: hasReader() ? `Reading receipts with ${MODEL}.` : "Add ANTHROPIC_API_KEY in Vercel to turn it on. Until then, type receipts in by hand." },
+    { name: "AI reader", state: hasReader() ? "on" : "off", text: hasReader() ? "Reading receipts with AI vision. You check every field before it's saved." : "Add AI_API_KEY in Vercel to turn it on. Until then, type receipts in by hand." },
     { name: "Excel and CSV downloads", state: "on", text: "From the Receipts page. Opens in Excel, Google Sheets or Numbers." },
     { name: "Google Sheets sync", state: "soon", text: "Next step: each saved receipt adds a row to a sheet you share with Mizania." },
     { name: "Excel on OneDrive sync", state: "soon", text: "After that: a live workbook in your OneDrive. Until then, download the Excel file." },

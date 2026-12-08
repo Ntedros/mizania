@@ -10,8 +10,8 @@ export function AiCheck() {
     setState({ busy: true });
     try {
       const res = await fetch("/api/ai-check", { method: "POST" });
-      const r = (await res.json()) as { ok: boolean; error?: string; model?: string; ms?: number };
-      setState({ busy: false, ok: r.ok, text: r.ok ? `Working. ${r.model} answered in ${((r.ms ?? 0) / 1000).toFixed(1)}s.` : r.error });
+      const r = (await res.json()) as { ok: boolean; error?: string; ms?: number };
+      setState({ busy: false, ok: r.ok, text: r.ok ? `Working. The AI reader answered in ${((r.ms ?? 0) / 1000).toFixed(1)}s.` : r.error });
     } catch {
       setState({ busy: false, ok: false, text: "Couldn't reach the app. Check your connection." });
     }

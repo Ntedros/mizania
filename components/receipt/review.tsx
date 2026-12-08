@@ -31,7 +31,6 @@ export type ReviewProps = {
   status: "reading" | "review" | "saved" | "failed";
   imageUrl: string | null;
   ai: Pick<AiRead, "confidence" | "unreadable" | "is_receipt"> | null;
-  aiModel: string | null;
   aiMs: number | null;
   error: string | null;
   duplicateOf: { id: number; vendor: string | null; receipt_date: string | null } | null;

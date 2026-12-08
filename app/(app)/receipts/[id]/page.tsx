@@ -37,7 +37,6 @@ export default async function ReceiptPage({ params, searchParams }: { params: Pr
         status={r.status}
         imageUrl={r.has_image ? `/api/receipts/${r.id}/image` : null}
         ai={r.ai_read && { confidence: r.ai_read.confidence, unreadable: r.ai_read.unreadable, is_receipt: r.ai_read.is_receipt }}
-        aiModel={r.ai_model}
         aiMs={r.ai_ms}
         error={r.error}
         duplicateOf={duplicateOf}

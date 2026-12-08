@@ -73,7 +73,7 @@ export const demoReceipts: Receipt[] = raw.map((r) => ({
   notes: r.notes,
   line_items: r.line_items.map((i) => ({ ...i, category: null })),
   ai_read: null,
-  ai_model: "claude-sonnet-5-5",
+  ai_model: "ai-vision",
   ai_ms: r.ai_ms,
   error: null,
   // The featured receipts come from vendors seen before, so the demo shows vendor memory at work.

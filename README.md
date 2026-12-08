@@ -36,7 +36,7 @@ The photo is kept with each receipt. The CRA asks businesses to keep records for
 
 - Next.js 15 (App Router, Server Actions), React 19, TypeScript, Tailwind CSS 4
 - Postgres (Supabase in production) with `postgres.js`
-- Anthropic's Claude for reading receipts, through a tool with a strict schema, checked again with Zod
+- A vision AI model for reading receipts, through a tool with a strict schema, checked again with Zod
 - ExcelJS for the workbook
 - Vitest for tests, GitHub Actions for CI
 
@@ -66,8 +66,8 @@ npm run dev
 | `DATABASE_URL` | Postgres. On Supabase, use the Transaction pooler string (port 6543). |
 | `APP_PIN` | The PIN you type to sign in. |
 | `SESSION_SECRET` | Random text, 32+ characters. Signs the sign-in cookie. |
-| `ANTHROPIC_API_KEY` | Turns on the AI reader. Without it, photos are saved and you type details in. |
-| `RECEIPT_MODEL` | Optional. Which model reads receipts. |
+| `AI_API_KEY` | Turns on the AI reader. Without it, photos are saved and you type details in. |
+| `AI_MODEL` | Optional. Which model reads receipts. |
 
 Checks: `npm run check` runs lint, type checks and tests.
 
