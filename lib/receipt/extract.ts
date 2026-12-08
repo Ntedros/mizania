@@ -91,8 +91,7 @@ export async function readReceipt(image: { base64: string; mime: FileMime }): Pr
       ],
     });
   } catch (e) {
-    const status = e instanceof Anthropic.APIError ? e.status : undefined;
-    throw new ReadError(status === 401 ? "The AI key was refused. Check ANTHROPIC_API_KEY." : status === 429 ? "Too many receipts at once. Wait a minute and try again." : "The AI reader didn't answer. Try again, or type it in by hand.");
+    throw new ReadError(explainAiError(e));
   }
   const block = msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
   if (!block) throw new ReadError("The AI reader didn't return any fields.");
@@ -118,4 +117,39 @@ export function parseRead(input: unknown): AiRead {
   const again = aiRead.safeParse(fixed);
   if (!again.success) throw new ReadError("The AI reader's answer didn't make sense. Type it in by hand.");
   return { ...again.data, unreadable: [...again.data.unreadable, ...[...bad].filter((k) => k !== "unreadable").map((k) => k.replace(/_/g, " "))] };
+}
+
+/**
+ * Turns an AI error into a plain sentence that says what to fix, and logs the details for the server logs.
+ * The key itself is never logged.
+ */
+export function explainAiError(e: unknown): string {
+  const api = e instanceof Anthropic.APIError ? e : null;
+  const status = api?.status;
+  const detail = api ? String((api.error as { error?: { message?: string } } | undefined)?.error?.message ?? api.message) : e instanceof Error ? e.message : String(e);
+  console.error(`[ai-reader] ${status ?? "no status"} ${e instanceof Error ? e.name : "error"}: ${detail.slice(0, 300)}`);
+  const d = detail.toLowerCase();
+  if (status === 401) return "The AI key was refused. Check ANTHROPIC_API_KEY in Vercel: it may be mistyped or deleted.";
+  if (status === 403) return "This AI key isn't allowed to do this. Check the key's permissions in the Claude platform console.";
+  if (d.includes("credit balance") || d.includes("billing")) return "Your Anthropic account is out of credit. Add credit under Billing at platform.claude.com, then try again.";
+  if (status === 404 || d.includes("model")) return `The AI model "${MODEL}" isn't available on this key. Set RECEIPT_MODEL in Vercel to a model your account can use.`;
+  if (status === 429) return "Too many receipts at once, or the account's rate limit was hit. Wait a minute and try again.";
+  if (status === 413) return "That photo or PDF is too large for the AI. Try a smaller one.";
+  if (status === 400) return `The AI couldn't read this file: ${detail.slice(0, 160)}`;
+  if (status === 529 || (status && status >= 500)) return "The AI service is busy right now. Try again in a minute.";
+  if (api instanceof Anthropic.APIConnectionTimeoutError || d.includes("timed out")) return "The AI took too long. Try again, or use a clearer photo.";
+  if (api instanceof Anthropic.APIConnectionError) return "Couldn't reach the AI service. Try again in a minute.";
+  return "The AI reader didn't answer. Try again, or type it in by hand.";
+}
+
+/** A tiny, cheap call that proves the key, credit and model all work. Used by the Settings test button. */
+export async function checkReader(): Promise<{ ok: true; model: string; ms: number } | { ok: false; error: string }> {
+  if (!hasReader()) return { ok: false, error: "No AI key is set. Add ANTHROPIC_API_KEY in Vercel, then redeploy." };
+  const started = Date.now();
+  try {
+    const msg = await new Anthropic({ maxRetries: 0, timeout: 20_000 }).messages.create({ model: MODEL, max_tokens: 5, messages: [{ role: "user", content: "Reply with OK." }] });
+    return { ok: true, model: msg.model, ms: Date.now() - started };
+  } catch (e) {
+    return { ok: false, error: explainAiError(e) };
+  }
 }

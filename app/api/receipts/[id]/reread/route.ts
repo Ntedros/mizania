@@ -17,6 +17,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     await storeRead(id, read, model, ms);
     return NextResponse.json({ ok: true });
   } catch (e) {
+    if (!(e instanceof ReadError)) console.error("[receipts] reading failed:", e);
     const msg = e instanceof ReadError ? e.message : "Something went wrong reading this receipt.";
     await storeFailure(id, msg);
     return NextResponse.json({ error: msg }, { status: 502 });

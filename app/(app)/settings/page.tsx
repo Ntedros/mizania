@@ -1,6 +1,7 @@
 import { CheckCircle2, CircleDashed, XCircle } from "lucide-react";
 import { Card, PageHeader } from "@/components/ui";
 import { CATEGORIES } from "@/lib/receipt/categories";
+import { AiCheck } from "@/components/ai-check";
 import { hasReader, MODEL } from "@/lib/receipt/extract";
 import { sql } from "@/lib/db";
 import { listRules } from "@/lib/receipt/store";
@@ -40,6 +41,7 @@ export default async function SettingsPage() {
                   {r.name} <span className="sr-only">({r.state === "on" ? "on" : r.state === "off" ? "off" : "coming soon"})</span>
                 </p>
                 <p className="mt-0.5 text-muted">{r.text}</p>
+                {r.name === "AI reader" && <AiCheck />}
               </div>
             </div>
           );

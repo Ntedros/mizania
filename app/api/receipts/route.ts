@@ -30,6 +30,7 @@ export async function POST(req: Request) {
     const { read, ms, model } = await readReceipt({ base64: bytes.toString("base64"), mime });
     await storeRead(id, read, model, ms);
   } catch (e) {
+    if (!(e instanceof ReadError)) console.error("[receipts] reading failed:", e);
     await storeFailure(id, e instanceof ReadError ? e.message : "Something went wrong reading this receipt. You can type it in by hand.");
   }
   return NextResponse.json({ id });
