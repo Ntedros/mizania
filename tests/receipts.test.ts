@@ -12,6 +12,8 @@ import { applyRule, vendorKey, type VendorRule } from "@/lib/receipt/vendor-memo
 import { demoList, demoReceipts, demoSummary } from "@/lib/demo/data";
 import { monthRange, shiftMonth } from "@/lib/period";
 import { signSession, verifySession, sameString } from "@/lib/session";
+import { readIdToken } from "@/lib/google";
+import { safeNext } from "@/lib/sign-in";
 
 const ok: ReceiptFields = {
   ...EMPTY,
@@ -214,10 +216,11 @@ describe("helpers", () => {
     expect(shiftMonth("2026-01", -1)).toBe("2025-12");
   });
   it("signs and checks the session cookie", async () => {
-    const t = await signSession();
-    expect(await verifySession(t)).toBe(true);
-    expect(await verifySession(t + "x")).toBe(false);
-    expect(await verifySession(t, Date.now() + 31 * 864e5)).toBe(false);
+    const t = await signSession({ uid: 7, bid: 3 });
+    expect(await verifySession(t)).toEqual({ uid: 7, bid: 3 });
+    expect(await verifySession(t + "x")).toBeNull();
+    expect(await verifySession(t, Date.now() + 31 * 864e5)).toBeNull();
+    expect(await verifySession(await signSession({ uid: null, bid: 1 }))).toEqual({ uid: null, bid: 1 });
     expect(sameString("1234", "1234")).toBe(true);
     expect(sameString("1234", "1235")).toBe(false);
   });
@@ -279,5 +282,37 @@ describe("accountant package", () => {
   });
   it("knows a PDF by its bytes", () => {
     expect(sniffImage(new TextEncoder().encode("%PDF-1.7\n"))).toBe("application/pdf");
+  });
+});
+
+describe("sign-in", () => {
+  it("turns away cookies from before accounts, which have no business in them", async () => {
+    // Sign an old-style body ({ exp } only) with the real secret, the way the PIN-only version did.
+    const secret = process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 32 ? process.env.SESSION_SECRET : "dev-only-secret-dev-only-secret-dev-only";
+    const body = Buffer.from(JSON.stringify({ exp: Date.now() + 864e5 })).toString("base64url");
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const sig = Buffer.from(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body))).toString("base64url");
+    expect(await verifySession(`${body}.${sig}`)).toBeNull();
+  });
+
+  const token = (claims: Record<string, unknown>) => `x.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.y`;
+  const good = { iss: "https://accounts.google.com", aud: "client-1", exp: Math.floor(Date.now() / 1000) + 600, sub: "123", email: "Owner@Example.com", email_verified: true, name: "Owner" };
+
+  it("reads a good Google ID token", () => {
+    expect(readIdToken(token(good), "client-1")).toEqual({ sub: "123", email: "owner@example.com", name: "Owner" });
+  });
+  it("rejects tokens for another app, from elsewhere, expired or unverified", () => {
+    expect(() => readIdToken(token(good), "client-2")).toThrow();
+    expect(() => readIdToken(token({ ...good, iss: "https://evil.example" }), "client-1")).toThrow();
+    expect(() => readIdToken(token({ ...good, exp: 1 }), "client-1")).toThrow();
+    expect(() => readIdToken(token({ ...good, email_verified: false }), "client-1")).toThrow();
+    expect(() => readIdToken(undefined, "client-1")).toThrow();
+  });
+  it("only sends people to pages inside Mizania after sign-in", () => {
+    expect(safeNext("/app/receipts")).toBe("/app/receipts");
+    expect(safeNext("//evil.example")).toBe("/app");
+    expect(safeNext("/\\evil.example")).toBe("/app");
+    expect(safeNext("https://evil.example")).toBe("/app");
+    expect(safeNext(null)).toBe("/app");
   });
 });

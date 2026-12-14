@@ -52,7 +52,10 @@ A few choices worth knowing:
 - **Uploads are checked by their bytes**, not by the file name or what the browser says.
 - **CSV cells are guarded** so a vendor name starting with `=` can't run as a formula in Excel.
 - **Only the last 4 card digits** are ever stored. The database rejects anything else.
-- **One shared PIN** signs you in, with a signed cookie and a short lockout after 5 wrong tries. It's one shop. Real accounts can come later.
+- **Sign in with Google.** Each business has its own books. Every database query filters by business, and tests prove one business can't read, change or delete another's receipts.
+- **Sign-ups are closed by default.** Only emails in `OWNER_EMAILS` get in, so strangers can't use the AI on your bill. Set `ALLOW_SIGNUPS=true` to open them.
+- **Spend caps.** Each AI read is counted in the database before the AI is called: 100 a day per business and 500 a day for the whole app, by default. Over the cap, the photo is still saved and can be typed in.
+- **An optional shop PIN** for a shared tablet. Wrong tries are counted in the database, so restarts don't reset them: 5 from one address in 15 minutes locks it out.
 
 ## Run it yourself
 
@@ -68,12 +71,21 @@ npm run dev
 | Setting | What it's for |
 | --- | --- |
 | `DATABASE_URL` | Postgres. On Supabase, use the Transaction pooler string (port 6543). |
-| `APP_PIN` | The PIN you type to sign in. |
 | `SESSION_SECRET` | Random text, 32+ characters. Signs the sign-in cookie. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Sign in with Google. See below. |
+| `APP_URL` | Your site's address, like `https://mizania-ivory.vercel.app`. |
+| `OWNER_EMAILS` | Emails that open the original shop's books, separated by commas. |
+| `ALLOW_SIGNUPS` | `true` lets anyone make their own business. Off by default. |
+| `APP_PIN` | Optional. A PIN for a shared tablet. Opens the original shop's books. |
+| `DAILY_READ_LIMIT`, `APP_DAILY_READ_LIMIT` | AI reads per business per day, and for the whole app. Default 100 and 500. |
 | `AI_API_KEY` | Turns on the AI reader. Without it, photos are saved and you type details in. |
 | `AI_MODEL` | Optional. Which model reads receipts. |
 
-Checks: `npm run check` runs lint, type checks and tests.
+**Setting up Google sign-in:** in [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an OAuth client ID of type "Web application". Add `https://YOUR-SITE/api/auth/google/callback` as an authorized redirect URI. Put the client ID and secret in Vercel.
+
+**Set a spending limit with your AI provider too.** The caps above stop Mizania from calling the AI too often. A monthly limit in the provider's billing settings is a second wall in case something else goes wrong.
+
+Checks: `npm run check` runs lint, type checks and tests. With `DATABASE_URL` set, the tests also run against the database.
 
 On Vercel, every deploy runs `db/schema.sql` before building (the `vercel-build` script). The schema only adds what's missing, so it's safe to run again and again.
 

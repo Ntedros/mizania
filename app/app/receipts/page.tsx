@@ -5,13 +5,15 @@ import { CATEGORIES } from "@/lib/receipt/categories";
 import { readFilter } from "@/lib/receipt/filter";
 import { listReceipts } from "@/lib/receipt/store";
 import { money } from "@/lib/utils";
+import { requireSignedIn } from "@/lib/auth";
 
 export const metadata = { title: "Receipts" };
 
 export default async function ReceiptsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { bid } = await requireSignedIn();
   const sp = await searchParams;
   const f = readFilter(sp);
-  const rows = await listReceipts(f);
+  const rows = await listReceipts(bid, f);
   const saved = rows.filter((r) => r.status === "saved");
   const total = saved.reduce((s, r) => s + (r.total ?? 0), 0);
   return (
