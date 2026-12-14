@@ -9,17 +9,19 @@ import { pickFields } from "@/lib/receipt/types";
 import { hasReader } from "@/lib/receipt/extract";
 import { findDuplicate, getReceipt, reviewQueue } from "@/lib/receipt/store";
 import { today } from "@/lib/utils";
+import { requireSignedIn } from "@/lib/auth";
 
 export const metadata = { title: "Review receipt" };
 
 export default async function ReceiptPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ draft?: string; saved?: string; left?: string }> }) {
+  const { bid } = await requireSignedIn();
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id < 1) notFound();
-  const r = await getReceipt(id);
+  const r = await getReceipt(bid, id);
   if (!r) notFound();
-  const duplicateOf = await findDuplicate(r, r.id);
+  const duplicateOf = await findDuplicate(bid, r, r.id);
   const { draft, saved } = await searchParams;
-  const waiting = (await reviewQueue(r.id)).length;
+  const waiting = (await reviewQueue(bid, r.id)).length;
   return (
     <>
       <Link href="/app/receipts" className="mb-2 -ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:text-ink">

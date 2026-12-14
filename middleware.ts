@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "./lib/session";
 
-/** Everything is private except the landing page, sign-in, the public demo and the health check. */
+/** Everything is private except the landing page, sign-in (PIN and Google), the public demo and the health check. */
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
-  if (pathname === "/" || pathname === "/login" || pathname.startsWith("/demo") || pathname.startsWith("/api/demo") || pathname === "/api/health") return NextResponse.next();
+  if (pathname === "/" || pathname === "/login" || pathname.startsWith("/demo") || pathname.startsWith("/api/demo") || pathname.startsWith("/api/auth/") || pathname === "/api/health") return NextResponse.next();
   if (await verifySession(req.cookies.get(SESSION_COOKIE)?.value)) return NextResponse.next();
   if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   const url = new URL("/login", req.url);

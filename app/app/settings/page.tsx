@@ -3,22 +3,18 @@ import { Card, PageHeader } from "@/components/ui";
 import { CATEGORIES } from "@/lib/receipt/categories";
 import { AiCheck } from "@/components/ai-check";
 import { hasReader } from "@/lib/receipt/extract";
-import { sql } from "@/lib/db";
-import { listRules } from "@/lib/receipt/store";
+import { listRules, recordCounts } from "@/lib/receipt/store";
+import { requireSignedIn } from "@/lib/auth";
+import { whoIs } from "@/lib/accounts";
+import { readsToday } from "@/lib/limits";
 import { forgetVendorAction } from "@/lib/receipt/actions";
 import { PAYMENT_LABEL } from "@/lib/receipt/types";
 
 export const metadata = { title: "Settings" };
 
-async function counts() {
-  const [r] = await sql<{ receipts: number; photos: number; mb: number }[]>`
-    select (select count(*)::int from receipts) as receipts, (select count(*)::int from receipt_images) as photos,
-      round(coalesce((select sum(octet_length(bytes)) from receipt_images), 0) / 1048576.0, 1)::float8 as mb`;
-  return r;
-}
-
 export default async function SettingsPage() {
-  const [c, rules] = await Promise.all([counts(), listRules()]);
+  const { uid, bid } = await requireSignedIn();
+  const [c, rules, usage, me] = await Promise.all([recordCounts(bid), listRules(bid), readsToday(bid), whoIs(uid)]);
   const rows: { name: string; state: "on" | "off" | "soon"; text: string }[] = [
     { name: "AI reader", state: hasReader() ? "on" : "off", text: hasReader() ? "Reading receipts with AI vision. You check every field before it's saved." : "Add AI_API_KEY in Vercel to turn it on. Until then, type receipts in by hand." },
     { name: "Excel and CSV downloads", state: "on", text: "From the Receipts page. Opens in Excel, Google Sheets or Numbers." },
@@ -46,6 +42,25 @@ export default async function SettingsPage() {
             </div>
           );
         })}
+      </Card>
+      <Card className="p-5 text-sm">
+        <h2 className="font-semibold">Your account</h2>
+        <p className="mt-1 text-muted">
+          Signed in as {me.label}
+          {me.email && me.email !== me.label ? ` (${me.email})` : ""}.
+        </p>
+        <div className="mt-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="font-medium">AI reads today</span>
+            <span className="tabular-nums text-muted">
+              {usage.used} of {usage.limit}
+            </span>
+          </div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="AI reads used today" aria-valuemin={0} aria-valuemax={usage.limit} aria-valuenow={usage.used}>
+            <div className={`h-full rounded-full ${usage.used >= usage.limit ? "bg-rose-500" : "bg-brand-500"}`} style={{ width: `${Math.min(100, (usage.used / usage.limit) * 100)}%` }} />
+          </div>
+          <p className="mt-2 text-xs text-muted">The limit keeps AI costs in check. It resets at midnight. Over the limit, photos are still saved and you can type them in.</p>
+        </div>
       </Card>
       <Card className="p-5 text-sm">
         <h2 className="font-semibold">Your records</h2>

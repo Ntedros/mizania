@@ -1,35 +1,30 @@
 "use server";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { SESSION_COOKIE, SESSION_DAYS, sameString, sessionReady, signSession } from "@/lib/session";
+import { SESSION_COOKIE, sameString, sessionReady } from "@/lib/session";
+import { pinFailed, pinLocked, pinSucceeded } from "@/lib/limits";
+import { safeNext, setSessionCookie } from "@/lib/sign-in";
 
-// A small brake on PIN guessing: per server instance, which is enough for a one-shop app.
-const tries = new Map<string, { n: number; until: number }>();
-
+/**
+ * The shop PIN: optional, for a shared tablet at the counter. It opens business 1 only.
+ * Leave APP_PIN unset to turn it off and use Google sign-in alone.
+ */
 export async function loginAction(_prev: { error?: string } | null, form: FormData) {
   const pin = String(form.get("pin") ?? "").trim();
-  const next = String(form.get("next") ?? "/app");
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  const t = tries.get(ip);
-  if (t && t.n >= 5 && t.until > Date.now()) return { error: "Too many tries. Wait 5 minutes and try again." };
-
   const real = process.env.APP_PIN;
-  if (!real) return { error: "No PIN is set up yet. Add APP_PIN in Vercel, then redeploy." };
+  if (!real) return { error: "The shop PIN is turned off. Sign in with Google." };
   if (!sessionReady()) return { error: "Setup problem: SESSION_SECRET in Vercel must be at least 32 characters. Fix it there, then redeploy." };
+
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (await pinLocked(ip)) return { error: "Too many wrong tries. Wait 15 minutes, or sign in with Google." };
   if (!sameString(pin, real)) {
-    tries.set(ip, { n: (t && t.until > Date.now() ? t.n : 0) + 1, until: Date.now() + 5 * 60_000 });
+    await pinFailed(ip);
     await new Promise((r) => setTimeout(r, 400));
     return { error: "That PIN didn't work." };
   }
-  tries.delete(ip);
-  (await cookies()).set(SESSION_COOKIE, await signSession(), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_DAYS * 86400,
-  });
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/app");
+  await pinSucceeded(ip);
+  await setSessionCookie({ uid: null, bid: 1 });
+  redirect(safeNext(form.get("next")));
 }
 
 export async function logoutAction() {

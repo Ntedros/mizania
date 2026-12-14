@@ -37,7 +37,6 @@ create table if not exists receipts (
 );
 create index if not exists receipts_date on receipts (receipt_date desc);
 create index if not exists receipts_status on receipts (status);
-create index if not exists receipts_dupe on receipts (lower(vendor), receipt_date, total);
 
 -- What the CRA asks for before you claim GST back: the supplier's GST number ($100+) and your name ($500+).
 alter table receipts add column if not exists supplier_gst_number text check (supplier_gst_number is null or supplier_gst_number ~ '^[0-9]{9} RT[0-9]{4}$');
@@ -87,3 +86,69 @@ alter table receipts add column if not exists from_memory text[] not null defaul
 -- PDF invoices are kept the same way as photos.
 alter table receipt_images drop constraint if exists receipt_images_mime_check;
 alter table receipt_images add constraint receipt_images_mime_check check (mime in ('image/jpeg', 'image/png', 'image/webp', 'application/pdf'));
+
+-- ---------------------------------------------------------------------------------------------
+-- Accounts: each business has its own receipts. People sign in with Google.
+-- Business 1 is the original shop: everything made before accounts existed belongs to it.
+create table if not exists businesses (
+  id serial primary key,
+  name text not null,
+  created_at timestamptz not null default now()
+);
+insert into businesses (id, name) values (1, 'My business') on conflict (id) do nothing;
+select setval(pg_get_serial_sequence('businesses', 'id'), greatest((select max(id) from businesses), 1));
+
+create table if not exists users (
+  id serial primary key,
+  google_sub text not null unique,
+  email text not null,
+  name text,
+  business_id int not null references businesses(id),
+  created_at timestamptz not null default now(),
+  last_login_at timestamptz not null default now()
+);
+create index if not exists users_business on users (business_id);
+
+-- Every receipt and vendor rule belongs to one business. Old rows go to business 1, then new rows must say which.
+alter table receipts add column if not exists business_id int not null default 1 references businesses(id);
+alter table receipts alter column business_id drop default;
+create index if not exists receipts_business_date on receipts (business_id, receipt_date desc);
+drop index if exists receipts_dupe;
+create index if not exists receipts_business_dupe on receipts (business_id, lower(vendor), receipt_date, total);
+
+alter table vendor_rules add column if not exists business_id int not null default 1 references businesses(id);
+alter table vendor_rules alter column business_id drop default;
+-- Two businesses can both buy from Costco, so a vendor is remembered per business.
+do $$
+begin
+  if not exists (
+    select 1 from information_schema.key_column_usage
+    where table_name = 'vendor_rules' and constraint_name = 'vendor_rules_pkey' and column_name = 'business_id'
+  ) then
+    alter table vendor_rules drop constraint vendor_rules_pkey;
+    alter table vendor_rules add primary key (business_id, vendor_key);
+  end if;
+end $$;
+
+-- Spend cap: AI reads per business per day. A read is counted before the AI is called.
+create table if not exists ai_usage (
+  business_id int not null references businesses(id) on delete cascade,
+  day date not null,
+  reads int not null default 0,
+  primary key (business_id, day)
+);
+
+-- Wrong PIN tries, kept in the database so a restart or a second server doesn't reset the count.
+create table if not exists login_attempts (
+  key text primary key,
+  fails int not null default 0,
+  window_start timestamptz not null default now()
+);
+
+do $$
+declare t text;
+begin
+  foreach t in array array['businesses', 'users', 'ai_usage', 'login_attempts'] loop
+    execute format('alter table %I enable row level security', t);
+  end loop;
+end $$;

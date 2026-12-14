@@ -1,6 +1,6 @@
 /**
- * A signed cookie that says "this browser entered the right PIN". Web Crypto, so middleware can check it too.
- * Mizania is for one small business, so a shared PIN keeps it simple. Swap in real accounts when more people use it.
+ * A signed cookie that says who signed in and which business's books they can open. Web Crypto, so middleware can check it too.
+ * uid is null for the shop PIN, which always opens business 1.
  */
 export const SESSION_COOKIE = "mizania_session";
 export const SESSION_DAYS = 30;
@@ -22,22 +22,28 @@ const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, "-
 const unb64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const key = () => crypto.subtle.importKey("raw", enc.encode(secret()), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 
-export async function signSession(now = Date.now()) {
-  const body = b64(enc.encode(JSON.stringify({ exp: now + SESSION_DAYS * 864e5 })));
+export type Session = { uid: number | null; bid: number };
+
+export async function signSession(who: Session, now = Date.now()) {
+  const body = b64(enc.encode(JSON.stringify({ exp: now + SESSION_DAYS * 864e5, uid: who.uid, bid: who.bid })));
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await key(), enc.encode(body)));
   return `${body}.${b64(sig)}`;
 }
 
-export async function verifySession(token: string | undefined, now = Date.now()) {
-  if (!token) return false;
+/** The session, or null. Cookies from before accounts (no business in them) are turned away, so everyone signs in again once. */
+export async function verifySession(token: string | undefined, now = Date.now()): Promise<Session | null> {
+  if (!token) return null;
   const [body, sig] = token.split(".");
-  if (!body || !sig) return false;
+  if (!body || !sig) return null;
   try {
-    if (!(await crypto.subtle.verify("HMAC", await key(), unb64(sig) as BufferSource, enc.encode(body)))) return false;
-    const p = JSON.parse(new TextDecoder().decode(unb64(body))) as { exp: number };
-    return typeof p.exp === "number" && p.exp > now;
+    if (!(await crypto.subtle.verify("HMAC", await key(), unb64(sig) as BufferSource, enc.encode(body)))) return null;
+    const p = JSON.parse(new TextDecoder().decode(unb64(body))) as { exp?: unknown; uid?: unknown; bid?: unknown };
+    if (typeof p.exp !== "number" || p.exp <= now) return null;
+    if (!Number.isInteger(p.bid) || (p.bid as number) < 1) return null;
+    if (p.uid !== null && !Number.isInteger(p.uid)) return null;
+    return { uid: p.uid as number | null, bid: p.bid as number };
   } catch {
-    return false;
+    return null;
   }
 }
 
